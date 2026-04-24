@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>לִמּוּד — Hébreu · A'harei Mot & Kedochim</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Spectral:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or:#C9963A; --or-clair:#F0D080; --or-pale:#FAF0C0;
+  --nuit:#0D1B2A; --profond:#1A2E45; --moyen:#2A4A6B; --clair:#3A6A9B;
+  --parchemin:#F5EDD8; --parchemin-sombre:#E8D9B8;
+  --rouge:#8B2020; --rouge-clair:#F08080;
+  --vert:#1A4A2E; --vert-clair:#80C89A;
+  --violet:#3D1A5C; --violet-clair:#C09AE0;
+  --bleu:#1A3A5C; --bleu-clair:#80B0D8;
+  --rayon:12px;
+  --ombre:0 8px 32px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--nuit);
+  font-family:'Spectral',Georgia,serif;
+  color:var(--parchemin);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 15% 15%,rgba(201,150,58,.07) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 85%,rgba(42,74,107,.25) 0%,transparent 55%),
+    repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,150,58,.015) 80px,rgba(201,150,58,.015) 81px);
+}
+
+/* ── HEADER ── */
+header{
+  text-align:center;padding:52px 24px 28px;
+  border-bottom:1px solid rgba(201,150,58,.2);
+  background:linear-gradient(180deg,rgba(13,27,42,.9) 0%,transparent 100%);
+}
+.title-he{
+  font-family:'Frank Ruhl Libre',serif;font-size:clamp(2.8rem,7vw,5rem);
+  font-weight:900;color:var(--or);direction:rtl;
+  text-shadow:0 2px 30px rgba(201,150,58,.5);
+  letter-spacing:.04em;
+}
+.title-fr{font-size:clamp(.85rem,2vw,1.1rem);font-weight:300;font-style:italic;color:var(--parchemin-sombre);margin-top:6px;letter-spacing:.18em;text-transform:uppercase;}
+.tagline{font-size:.78rem;color:rgba(240,208,128,.6);margin-top:10px;letter-spacing:.1em;}
+
+/* compteur global */
+.global-score{
+  display:flex;justify-content:center;gap:32px;
+  padding:18px;margin:0 auto;max-width:500px;
+  background:rgba(13,27,42,.7);border:1px solid rgba(201,150,58,.2);
+  border-radius:var(--rayon);margin:20px auto;
+}
+.gs-item{text-align:center;}
+.gs-val{font-family:'Frank Ruhl Libre',serif;font-size:2.2rem;font-weight:700;color:var(--or);display:block;line-height:1;}
+.gs-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(245,237,216,.4);margin-top:2px;}
+
+/* ── PARACHA TABS ── */
+.paracha-tabs{display:flex;justify-content:center;gap:0;margin:0 auto 8px;max-width:600px;}
+.paracha-tab{
+  flex:1;padding:14px 20px;text-align:center;cursor:pointer;
+  font-family:'Frank Ruhl Libre',serif;font-size:1rem;
+  border:1px solid rgba(201,150,58,.25);background:transparent;
+  color:rgba(240,208,128,.6);transition:all .3s;
+}
+.paracha-tab:first-child{border-radius:var(--rayon) 0 0 var(--rayon);}
+.paracha-tab:last-child{border-radius:0 var(--rayon) var(--rayon) 0;}
+.paracha-tab.actif{background:var(--or);color:var(--nuit);font-weight:700;border-color:var(--or);}
+.paracha-tab .he{font-size:1.3rem;display:block;direction:rtl;}
+.paracha-tab .fr{font-size:.72rem;font-style:italic;opacity:.8;}
+
+/* ── NAV EXERCICES ── */
+.nav-ex{display:flex;justify-content:center;gap:10px;padding:16px 24px;flex-wrap:wrap;}
+.nav-btn{
+  padding:9px 20px;border:1px solid rgba(201,150,58,.35);background:transparent;
+  color:var(--or-clair);font-family:'Spectral',serif;font-size:.88rem;font-style:italic;
+  cursor:pointer;border-radius:30px;transition:all .3s;letter-spacing:.04em;
+}
+.nav-btn:hover,.nav-btn.actif{background:var(--or);color:var(--nuit);border-color:var(--or);font-weight:700;font-style:normal;box-shadow:0 4px 20px rgba(201,150,58,.3);}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:0 auto;padding:0 20px 60px;}
+
+.section{display:none;animation:fadeIn .4s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.section-head{text-align:center;margin-bottom:28px;}
+.section-head h2{font-family:'Frank Ruhl Libre',serif;font-size:1.5rem;color:var(--or);margin-bottom:4px;}
+.section-head p{font-size:.83rem;font-style:italic;color:rgba(245,237,216,.55);}
+
+/* ── BADGES ── */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-style:normal;font-family:'Spectral',serif;}
+.bb{background:rgba(139,32,32,.25);color:#F08080;border:1px solid rgba(139,32,32,.5);}
+.ba{background:rgba(26,74,46,.3);color:#80C89A;border:1px solid rgba(26,74,46,.6);}
+.br{background:rgba(61,26,92,.3);color:#C09AE0;border:1px solid rgba(61,26,92,.6);}
+.bm{background:rgba(26,58,92,.3);color:#80B0D8;border:1px solid rgba(26,58,92,.6);}
+
+/* score bar */
+.score-bar{
+  display:flex;justify-content:center;gap:24px;padding:14px;
+  background:rgba(13,27,42,.6);border:1px solid rgba(201,150,58,.15);
+  border-radius:var(--rayon);margin-bottom:24px;flex-wrap:wrap;
+}
+.sb-item{text-align:center;}
+.sb-val{font-family:'Frank Ruhl Libre',serif;font-size:1.8rem;font-weight:700;color:var(--or);display:block;}
+.sb-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(245,237,216,.4);}
+
+/* légende */
+.legende{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;padding:10px;background:rgba(13,27,42,.4);border-radius:8px;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--parchemin-sombre);}
+
+/* ═══════════════════════════════
+   EXERCICE 1 : FLASHCARDS
+═══════════════════════════════ */
+.flashcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.flashcard{
+  background:var(--profond);border:1px solid rgba(201,150,58,.2);
+  border-radius:var(--rayon);padding:0;cursor:pointer;
+  box-shadow:var(--ombre);perspective:800px;height:180px;
+  position:relative;
+}
+.fc-inner{
+  width:100%;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d;position:relative;
+}
+.flashcard.retournee .fc-inner{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;border-radius:var(--rayon);gap:8px;
+}
+.fc-recto{background:linear-gradient(135deg,var(--profond),var(--moyen));}
+.fc-verso{background:linear-gradient(135deg,rgba(26,74,46,.4),rgba(13,27,42,.8));transform:rotateY(180deg);}
+.fc-mot{font-family:'Frank Ruhl Libre',serif;font-size:2rem;font-weight:700;color:var(--or-clair);direction:rtl;text-align:center;}
+.fc-translit{font-size:.82rem;color:rgba(245,237,216,.5);font-style:italic;}
+.fc-source{font-size:.72rem;color:rgba(245,237,216,.35);}
+.fc-trad{font-size:1rem;color:var(--parchemin);text-align:center;line-height:1.5;}
+.fc-racine{font-family:'Frank Ruhl Libre',serif;font-size:1.3rem;color:var(--or);direction:rtl;}
+.fc-note{font-size:.78rem;font-style:italic;color:rgba(245,237,216,.55);text-align:center;line-height:1.4;}
+.fc-hint{font-size:.72rem;color:rgba(201,150,58,.5);margin-top:auto;}
+
+.fc-controls{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.fc-filter{padding:7px 16px;border:1px solid rgba(201,150,58,.3);background:transparent;color:var(--or-clair);font-family:'Spectral',serif;font-size:.82rem;cursor:pointer;border-radius:20px;transition:all .25s;}
+.fc-filter:hover,.fc-filter.actif{background:rgba(201,150,58,.15);border-color:var(--or);}
+
+/* ═══════════════════════════════
+   EXERCICE 2 : RACINES
+═══════════════════════════════ */
+.racine-carte{background:var(--profond);border:1px solid rgba(201,150,58,.2);border-radius:var(--rayon);padding:22px 24px;margin-bottom:18px;box-shadow:var(--ombre);}
+.rc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.rc-mot{font-family:'Frank Ruhl Libre',serif;font-size:2.2rem;font-weight:700;color:var(--or-clair);direction:rtl;}
+.rc-meta{font-size:.78rem;color:rgba(245,237,216,.4);margin-top:2px;}
+.rc-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.opt{padding:8px 16px;border:1px solid rgba(201,150,58,.35);background:transparent;color:var(--parchemin);font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;cursor:pointer;border-radius:8px;transition:all .25s;direction:rtl;}
+.opt:hover{background:rgba(201,150,58,.15);border-color:var(--or);}
+.opt.ok{background:rgba(26,74,46,.5);border-color:#80C89A;color:#80C89A;pointer-events:none;}
+.opt.ko{background:rgba(139,32,32,.3);border-color:#F08080;color:#F08080;pointer-events:none;}
+.opt.rev{background:rgba(26,74,46,.25);border-color:#80C89A;color:#80C89A;pointer-events:none;}
+.expl{display:none;margin-top:12px;padding:12px 16px;background:rgba(201,150,58,.07);border-left:3px solid var(--or);border-radius:0 8px 8px 0;font-size:.88rem;font-style:italic;color:var(--parchemin-sombre);line-height:1.65;}
+.expl.vis{display:block;}
+
+/* ═══════════════════════════════
+   EXERCICE 3 : CLASSEMENT
+═══════════════════════════════ */
+.cl-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:640px){.cl-layout{grid-template-columns:1fr;}}
+.cl-source{background:var(--profond);border:1px solid rgba(201,150,58,.2);border-radius:var(--rayon);padding:18px;min-height:180px;}
+.cl-source-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(245,237,216,.4);margin-bottom:12px;text-align:center;}
+.phrase-drag{
+  background:linear-gradient(135deg,rgba(26,46,69,.8),rgba(42,74,107,.4));
+  border:1px solid rgba(201,150,58,.25);border-radius:8px;
+  padding:12px 14px;margin-bottom:9px;cursor:grab;
+  transition:all .25s;direction:rtl;
+  font-family:'Frank Ruhl Libre',serif;font-size:1rem;
+  color:var(--parchemin);line-height:1.55;user-select:none;
+}
+.phrase-drag:hover{border-color:var(--or);box-shadow:0 4px 16px rgba(201,150,58,.2);}
+.phrase-drag.dragging{opacity:.45;}
+.zones-grid{display:flex;flex-direction:column;gap:12px;}
+.zone-drop{
+  background:rgba(13,27,42,.6);border:2px dashed rgba(201,150,58,.22);
+  border-radius:var(--rayon);padding:16px;min-height:100px;transition:all .25s;
+}
+.zone-drop.over{border-color:var(--or);background:rgba(201,150,58,.05);}
+.zone-drop-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;text-align:center;}
+.phrase-dropped{padding:9px 12px;border-radius:7px;margin-bottom:7px;font-family:'Frank Ruhl Libre',serif;font-size:.93rem;direction:rtl;line-height:1.45;}
+.dropped-ok{background:rgba(26,74,46,.3);border:1px solid rgba(128,200,154,.4);color:#B8E4C6;}
+.dropped-ko{background:rgba(139,32,32,.3);border:1px solid rgba(240,128,128,.4);color:#F08080;}
+
+/* ═══════════════════════════════
+   EXERCICE 4 : RECONSTITUER
+═══════════════════════════════ */
+.reconst-bloc{background:var(--profond);border:1px solid rgba(201,150,58,.2);border-radius:var(--rayon);padding:24px;margin-bottom:22px;box-shadow:var(--ombre);}
+.rb-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.rb-num{font-family:'Frank Ruhl Libre',serif;font-size:2.5rem;font-weight:900;color:rgba(201,150,58,.25);line-height:1;}
+.trad-box{background:rgba(13,27,42,.8);border:1px solid rgba(201,150,58,.15);border-radius:8px;padding:10px 14px;font-style:italic;font-size:.88rem;color:var(--parchemin-sombre);margin-bottom:14px;line-height:1.5;}
+.trad-box span{color:var(--or-clair);font-style:normal;font-size:.72rem;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em;}
+.etiq-zone{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:12px;background:rgba(13,27,42,.5);border-radius:8px;min-height:55px;direction:rtl;}
+.etiq{padding:7px 13px;background:var(--moyen);border:1px solid rgba(201,150,58,.35);border-radius:6px;color:var(--parchemin);font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;cursor:pointer;transition:all .2s;user-select:none;direction:rtl;}
+.etiq:hover{background:rgba(201,150,58,.2);border-color:var(--or);transform:translateY(-2px);}
+.etiq.used{opacity:.28;pointer-events:none;}
+.rep-zone{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:rgba(201,150,58,.04);border:2px dashed rgba(201,150,58,.22);border-radius:8px;min-height:55px;direction:rtl;margin-bottom:12px;}
+.etiq-placed{padding:7px 13px;background:rgba(201,150,58,.15);border:1px solid var(--or);border-radius:6px;color:var(--or-clair);font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;cursor:pointer;transition:all .2s;direction:rtl;}
+.etiq-placed:hover{background:rgba(139,32,32,.2);border-color:#F08080;}
+.rb-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ── BOUTONS ── */
+.btn{padding:9px 20px;border:none;border-radius:8px;cursor:pointer;font-family:'Spectral',serif;font-size:.87rem;transition:all .25s;letter-spacing:.04em;}
+.btn-v{background:var(--or);color:var(--nuit);font-weight:700;}
+.btn-v:hover{background:var(--or-clair);box-shadow:0 4px 16px rgba(201,150,58,.4);}
+.btn-r{background:transparent;color:var(--parchemin-sombre);border:1px solid rgba(245,237,216,.22);}
+.btn-r:hover{background:rgba(245,237,216,.08);}
+.btn-s{background:transparent;color:rgba(201,150,58,.75);border:1px solid rgba(201,150,58,.28);font-style:italic;}
+.btn-s:hover{background:rgba(201,150,58,.1);color:var(--or);}
+
+/* ── RÉSULTAT ── */
+.res{display:none;padding:10px 14px;border-radius:8px;font-size:.86rem;margin-top:10px;line-height:1.5;}
+.res.vis{display:block;}
+.res.ok{background:rgba(26,74,46,.3);border:1px solid rgba(128,200,154,.35);color:#80C89A;}
+.res.ko{background:rgba(139,32,32,.22);border:1px solid rgba(240,128,128,.3);color:#F08080;}
+.res.info{background:rgba(201,150,58,.1);border:1px solid rgba(201,150,58,.3);color:var(--or-clair);}
+
+/* progression */
+.prog{width:100%;height:4px;background:rgba(201,150,58,.12);border-radius:2px;margin:10px 0 24px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--rouge),var(--or),var(--vert-clair));border-radius:2px;transition:width .5s ease;}
+
+/* footer */
+footer{text-align:center;padding:24px;border-top:1px solid rgba(201,150,58,.12);font-size:.76rem;font-style:italic;color:rgba(245,237,216,.3);}
+
+/* separateur paracha */
+.paracha-sep{display:flex;align-items:center;gap:16px;margin:24px 0;opacity:.6;}
+.paracha-sep::before,.paracha-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,150,58,.4),transparent);}
+.paracha-sep span{font-family:'Frank Ruhl Libre',serif;font-size:.85rem;color:var(--or);white-space:nowrap;direction:rtl;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-he">אַחֲרֵי מוֹת · קְדֹשִׁים</div>
+  <div class="title-fr">A'harei Mot & Kedochim — Lévitique 16–20</div>
+  <div class="tagline">Hébreu Biblique · Araméen (Onkelos) · Hébreu Rabbinique (Rachi) · Commentaire Loubavitch</div>
+</header>
+
+<div class="global-score">
+  <div class="gs-item"><span class="gs-val" id="gs-pts">0</span><span class="gs-lbl">Points totaux</span></div>
+  <div class="gs-item"><span class="gs-val" id="gs-mots">0</span><span class="gs-lbl">Mots appris</span></div>
+  <div class="gs-item"><span class="gs-val" id="gs-pct">0%</span><span class="gs-lbl">Progression</span></div>
+</div>
+
+<div class="paracha-tabs">
+  <div class="paracha-tab actif" onclick="filtrerParacha('all',this)">
+    <span class="he">כֹּל</span><span class="fr">Toutes</span>
+  </div>
+  <div class="paracha-tab" onclick="filtrerParacha('aharei',this)">
+    <span class="he">אַחֲרֵי מוֹת</span><span class="fr">Lév. 16–18</span>
+  </div>
+  <div class="paracha-tab" onclick="filtrerParacha('kedochim',this)">
+    <span class="he">קְדֹשִׁים</span><span class="fr">Lév. 19–20</span>
+  </div>
+</div>
+
+<nav class="nav-ex">
+  <button class="nav-btn actif" onclick="showSection('flashcards',this)">① Flashcards</button>
+  <button class="nav-btn" onclick="showSection('racines',this)">② Racines</button>
+  <button class="nav-btn" onclick="showSection('classement',this)">③ Classer</button>
+  <button class="nav-btn" onclick="showSection('reconstit',this)">④ Reconstituer</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════ SECTION 1 : FLASHCARDS ══════════════════ -->
+<section id="flashcards" class="section active">
+  <div class="section-head">
+    <h2>Flashcards — Vocabulaire</h2>
+    <p>Clique sur une carte pour révéler la traduction, la racine et l'explication</p>
+  </div>
+  <div class="score-bar">
+    <div class="sb-item"><span class="sb-val" id="fc-vu">0</span><span class="sb-lbl">Vues</span></div>
+    <div class="sb-item"><span class="sb-val" id="fc-total">0</span><span class="sb-lbl">Total</span></div>
+  </div>
+  <div class="fc-controls">
+    <button class="fc-filter actif" onclick="filtreFC('all',this)">Tous</button>
+    <button class="fc-filter" onclick="filtreFC('biblique',this)">🔴 Biblique</button>
+    <button class="fc-filter" onclick="filtreFC('arameen',this)">🟢 Araméen</button>
+    <button class="fc-filter" onclick="filtreFC('rabbinique',this)">🟣 Rabbinique</button>
+  </div>
+  <br>
+  <div class="flashcard-grid" id="fc-grid"></div>
+</section>
+
+<!-- ══════════════════ SECTION 2 : RACINES ══════════════════ -->
+<section id="racines" class="section">
+  <div class="section-head">
+    <h2>Associer le mot à sa racine (שׁוֹרֶשׁ)</h2>
+    <p>Sélectionne la bonne racine parmi les propositions</p>
+  </div>
+  <div class="score-bar">
+    <div class="sb-item"><span class="sb-val" id="r-pts">0</span><span class="sb-lbl">Points</span></div>
+    <div class="sb-item"><span class="sb-val" id="r-tot">0/0</span><span class="sb-lbl">Réponses</span></div>
+  </div>
+  <div class="legende">
+    <div class="leg-item"><span class="badge bb">Biblique</span> Torah</div>
+    <div class="leg-item"><span class="badge ba">Araméen</span> Onkelos</div>
+    <div class="leg-item"><span class="badge br">Rabbinique</span> Rachi</div>
+    <div class="leg-item"><span class="badge bm">Loubavitch</span> Commentaire</div>
+  </div>
+  <div id="racines-conteneur"></div>
+</section>
+
+<!-- ══════════════════ SECTION 3 : CLASSEMENT ══════════════════ -->
+<section id="classement" class="section">
+  <div class="section-head">
+    <h2>Classer par type de langue</h2>
+    <p>Glisse chaque phrase dans sa catégorie linguistique correcte</p>
+  </div>
+  <div class="score-bar">
+    <div class="sb-item"><span class="sb-val" id="cl-pts">0</span><span class="sb-lbl">Points</span></div>
+    <div class="sb-item"><span class="sb-val" id="cl-tot">0/0</span><span class="sb-lbl">Classées</span></div>
+  </div>
+  <div class="cl-layout">
+    <div class="cl-source">
+      <div class="cl-source-title">📜 Phrases à classer (glisser-déposer)</div>
+      <div id="cl-source"></div>
+    </div>
+    <div class="zones-grid">
+      <div class="zone-drop" id="zdrop-biblique" ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="onDP(event,'biblique')">
+        <div class="zone-drop-title" style="color:#F08080;">🔴 Hébreu Biblique</div>
+        <div id="zdep-biblique"></div>
+      </div>
+      <div class="zone-drop" id="zdrop-arameen" ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="onDP(event,'arameen')">
+        <div class="zone-drop-title" style="color:#80C89A;">🟢 Araméen (Onkelos)</div>
+        <div id="zdep-arameen"></div>
+      </div>
+      <div class="zone-drop" id="zdrop-rabbinique" ondragover="onDO(event)" ondragleave="onDL(event)" ondrop="onDP(event,'rabbinique')">
+        <div class="zone-drop-title" style="color:#C09AE0;">🟣 Hébreu Rabbinique</div>
+        <div id="zdep-rabbinique"></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn btn-v" onclick="verifierCL()">Vérifier</button>
+    <button class="btn btn-r" onclick="initCL()">Recommencer</button>
+  </div>
+  <div class="res" id="res-cl"></div>
+</section>
+
+<!-- ══════════════════ SECTION 4 : RECONSTITUER ══════════════════ -->
+<section id="reconstit" class="section">
+  <div class="section-head">
+    <h2>Reconstituer la phrase avec étiquettes</h2>
+    <p>Clique sur les mots dans le bon ordre pour reconstituer le verset</p>
+  </div>
+  <div class="score-bar">
+    <div class="sb-item"><span class="sb-val" id="rc-pts">0</span><span class="sb-lbl">Points</span></div>
+    <div class="sb-item"><span class="sb-val" id="rc-ex">1/0</span><span class="sb-lbl">Exercice</span></div>
+  </div>
+  <div id="rc-contenu"></div>
+  <div style="text-align:center;margin-top:16px;">
+    <button class="btn btn-r" onclick="rcSuivant()" id="btn-rc-next" style="display:none">Phrase suivante →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>'Houmach Vayikra · Édition Nadav Bensoussan · Chabad House Publications 2019 · A'harei Mot (Lév.16–18) & Kedochim (Lév.19–20)</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  BASE DE DONNÉES COMPLÈTE
+// ═══════════════════════════════════════════════════════════════
+
+// ── FLASHCARDS (50 mots) ──────────────────────────────────────
+const FLASHCARDS = [
+  // ─── A'HAREI MOT — Biblique ───
+  {mot:"אַחֲרֵי",translit:"A'harei",trad:"Après",racine:"א.ח.ר",cat:"biblique",para:"aharei",src:"Lév.16:1",note:"Préposition temporelle. Donne son nom à la paracha entière. Racine א.ח.ר = être derrière, être le dernier."},
+  {mot:"מוֹת",translit:"Mot",trad:"La mort",racine:"מ.ו.ת",cat:"biblique",para:"aharei",src:"Lév.16:1",note:"Racine מ.ו.ת = mourir. מָוֶת = la mort. Ici : אַחֲרֵי מוֹת = après la mort (des fils d'Aharon)."},
+  {mot:"הַקֹּדֶשׁ",translit:"HaKodech",trad:"Le lieu saint / le sanctuaire",racine:"ק.ד.שׁ",cat:"biblique",para:"aharei",src:"Lév.16:2",note:"Racine ק.ד.שׁ = être saint, séparé. Famille : קָדוֹשׁ (saint), מִקְדָּשׁ (Temple), קִדּוּשׁ (sanctification), קַדִּישׁ (prière)."},
+  {mot:"הַפָּרֹכֶת",translit:"HaParokhet",trad:"Le rideau de séparation",racine:"פ.ר.כ",cat:"biblique",para:"aharei",src:"Lév.16:2",note:"Le rideau qui sépare le Sanctuaire du Saint des Saints. Racine פ.ר.כ = broder, tisser serré. Dans le Temple de Salomon, ce rideau mesurait 20 mètres."},
+  {mot:"הַכַּפֹּרֶת",translit:"HaKapporet",trad:"Le couvercle de l'Arche (propitiatoire)",racine:"כ.פ.ר",cat:"biblique",para:"aharei",src:"Lév.16:2",note:"Même racine que כִּפּוּר (Kippour = expiation). Le couvercle d'or de l'Arche d'Alliance est à la fois objet physique et symbole du pardon divin."},
+  {mot:"בֶּעָנָן",translit:"Be'anan",trad:"Dans le nuage",racine:"ע.נ.נ",cat:"biblique",para:"aharei",src:"Lév.16:2",note:"עָנָן = nuage. La Présence divine se manifeste dans le nuage sur le couvercle de l'Arche à Yom Kippour. Même phénomène qu'au Sinaï et dans le désert."},
+  {mot:"בַּד",translit:"Bad",trad:"Lin pur",racine:"ב.ד.ד",cat:"biblique",para:"aharei",src:"Lév.16:4",note:"Les vêtements du Grand Prêtre à Yom Kippour sont entièrement en lin blanc, sans or. Rachi explique : 'un accusateur ne peut devenir défenseur' — l'or rappelle le veau d'or."},
+  {mot:"הַגּוֹרָל",translit:"HaGoral",trad:"Le sort / la plaquette de tirage au sort",racine:"ג.ר.ל",cat:"biblique",para:"aharei",src:"Lév.16:8",note:"Le Grand Prêtre tire au sort entre deux boucs : l'un pour l'Éternel, l'autre pour Azazel. Le sort exprime la soumission totale de l'intellect à la Providence divine."},
+  {mot:"לַעֲזָאזֵל",translit:"La'Azazel",trad:"Pour Azazel (bouc émissaire)",racine:"ע.ז.ז",cat:"biblique",para:"aharei",src:"Lév.16:8",note:"Rachi : escarpement rocheux du désert (אֶרֶץ גְּזֵרָה = terrain coupé). Le bouc chargé symboliquement de toutes les fautes y est précipité. Origine de l'expression 'bouc émissaire'."},
+  {mot:"וְכִפֶּר",translit:"Ve-khiper",trad:"Et il expiera / il fera le rachat",racine:"כ.פ.ר",cat:"biblique",para:"aharei",src:"Lév.16:6",note:"Piel de כ.פ.ר = expier, couvrir, réconcilier. Verbe central de tout Yom Kippour. Famille : כַּפָּרָה (expiation), כִּפּוּר, כַּפֹּרֶת."},
+  {mot:"שַׁבַּת שַׁבָּתוֹן",translit:"Chabbat Chabbaton",trad:"Repos absolu / Chabbat des Chabbats",racine:"שׁ.ב.ת",cat:"biblique",para:"aharei",src:"Lév.16:31",note:"Doublement intensif : שַׁבָּתוֹן = dérivé nominal de שַׁבָּת. Ce doublement n'est utilisé que pour Yom Kippour et certains Chabbats spéciaux, indiquant un repos d'une intensité maximale."},
+  {mot:"עִנִּיתֶם",translit:"'Initem",trad:"Vous vous mortifierez (jeûnerez)",racine:"ע.נ.ה",cat:"biblique",para:"aharei",src:"Lév.16:31",note:"Racine ע.נ.ה II = se mortifier, s'affliger. Désigne les cinq restrictions de Yom Kippour : jeûne, ablutions, onction, chaussures en cuir, relations conjugales."},
+  {mot:"עֶרְוָה",translit:"'Erva",trad:"Nudité / relation interdite",racine:"ע.ר.ה",cat:"biblique",para:"aharei",src:"Lév.18:6",note:"Terme technique désignant les unions sexuelles prohibées. לְגַלּוֹת עֶרְוָה = 'découvrir la nudité' = l'expression canonique pour les relations interdites dans tout le chapitre 18."},
+  {mot:"תּוֹעֵבָה",translit:"To'eva",trad:"Abomination",racine:"ת.ע.ב",cat:"biblique",para:"aharei",src:"Lév.18:22",note:"Terme fort désignant ce qui est foncièrement repoussant aux yeux de Dieu. Apparaît aussi dans Lév.18:26,27,29,30 pour tout le cadre des relations prohibées de chap.18."},
+  {mot:"וְלֹא-תָקִיא",translit:"Ve-lo takiya",trad:"Et elle ne vous vomira pas",racine:"ק.י.א",cat:"biblique",para:"aharei",src:"Lév.18:28",note:"Rachi cite une métaphore saisissante : la Terre d'Israël est comme l'estomac d'un roi qui ne peut supporter les aliments impurs. Verbe rare mais expressif."},
+  // ─── A'HAREI MOT — Araméen ───
+  {mot:"מַלֵּיל",translit:"Maleil",trad:"Il parla (araméen)",racine:"מ.ל.ל",cat:"arameen",para:"aharei",src:"Onkelos 16:1",note:"Équivalent araméen de דִּבֵּר (hébreu). Le Targoum Onkelos utilise systématiquement מַלֵּיל pour traduire וַיְדַבֵּר. Racine commune à l'arabe كلّم (kallama)."},
+  {mot:"עִדָּן",translit:"'Iddan",trad:"Temps / moment (araméen)",racine:"ע.ד.ן",cat:"arameen",para:"aharei",src:"Onkelos 16:2",note:"Équivalent araméen de עֵת (hébreu). Le mot araméen עִדָּן a voyagé via l'arabe jusqu'au castillan ancien 'aldeanno'. Très fréquent dans Daniel et Esdras."},
+  {mot:"קֻדְשָׁא",translit:"Kudcha",trad:"Le sanctuaire (araméen)",racine:"ק.ד.שׁ",cat:"arameen",para:"aharei",src:"Onkelos 16:2",note:"Forme araméenne de קֹדֶשׁ avec l'article emphatique final -א. En araméen, l'article défini se place à la fin du mot (état emphatique) contrairement à l'hébreu הַ-."},
+  {mot:"כַּפֻּרְתָּא",translit:"Kappurta",trad:"Le couvercle (araméen)",racine:"כ.פ.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:2",note:"Forme araméenne de כַּפֹּרֶת avec l'article emphatique -א. La racine כ.פ.ר est identique en hébreu et en araméen, illustrant la parenté étroite des deux langues sémitiques."},
+  {mot:"צְפִירָא",translit:"Tsefira",trad:"Bouc (araméen)",racine:"צ.פ.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:8",note:"Équivalent araméen de שָׂעִיר. Racine צ.פ.ר = chèvre mâle. Ce terme araméen distinct souligne que le Targoum ne se contente pas de transcrire mais traduit réellement dans la langue du peuple."},
+  {mot:"עַדְבָּא",translit:"'Adba",trad:"Sort / tirage au sort (araméen)",racine:"ע.ד.ב",cat:"arameen",para:"aharei",src:"Onkelos 16:8",note:"Équivalent araméen de גּוֹרָל. L'Onkelos traduit le concept de tirage au sort par ce terme proprement araméen, attesté dans les papyrus araméens d'Égypte (Ve s. av. J.-C.)."},
+  {mot:"מַדְבְּרָא",translit:"Madbera",trad:"Le désert (araméen)",racine:"ד.ב.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:10",note:"Forme araméenne de מִדְבָּר. Même racine ד.ב.ר mais avec un sens différent : en araméen la racine garde le sens de 'conduire', alors qu'en hébreu מִדְבָּר signifie 'lieu de pâturage' → désert."},
+  // ─── A'HAREI MOT — Rabbinique ───
+  {mot:"גְּמַטְרִיָּא",translit:"Guematria",trad:"Valeur numérique des lettres",racine:"–",cat:"rabbinique",para:"aharei",src:"Rachi 16:3",note:"Mot d'origine grecque (γεωμετρία). Technique herméneutique calculant la valeur numérique d'un mot. Rachi l'utilise pour בְּזֹאת : valeur 410 = allusion au Premier Temple (בַּיִת רִאשׁוֹן)."},
+  {mot:"סַנֵּגוֹר",translit:"Sannegor",trad:"Avocat de la défense",racine:"–",cat:"rabbinique",para:"aharei",src:"Rachi 16:4",note:"Du grec συνήγορος (sunegorós). Terme juridique rabbinique. Rachi explique : l'or ne peut pas entrer au Saint des Saints car 'un accusateur (קַטֵּגוֹר) ne peut devenir défenseur (סַנֵּגוֹר)' — référence au veau d'or."},
+  {mot:"קַטֵּגוֹר",translit:"Kattegor",trad:"Accusateur / procureur",racine:"–",cat:"rabbinique",para:"aharei",src:"Rachi 16:4",note:"Du grec κατήγορος (kategorós). Terme opposé à סַנֵּגוֹר. Ces deux termes grecs translittérés en hébreu rabbinique témoignent de l'influence du monde hellénistique sur la Halakha."},
+  {mot:"טְבִילָה",translit:"Tevila",trad:"Immersion rituelle (dans un mikvé)",racine:"ט.ב.ל",cat:"rabbinique",para:"aharei",src:"Rachi 16:4",note:"Racine ט.ב.ל = tremper, immerger. La טְבִילָה est l'immersion purificatrice dans un מִקְוֶה (bassin rituel). Le Grand Prêtre s'immerge 5 fois à Yom Kippour selon Rachi (v.4)."},
+  {mot:"וִידּוּי",translit:"Vidouï",trad:"Confession / aveu des fautes",racine:"י.ד.ה",cat:"rabbinique",para:"aharei",src:"Rachi 16:6",note:"Racine י.ד.ה hifil = confesser. Le וִידּוּי est la confession verbale indispensable au processus de repentir. Sans aveu, le sacrifice expiatoire est incomplet selon Rachi."},
+  {mot:"תְּשׁוּבָה",translit:"Techouva",trad:"Repentir / retour (vers Dieu)",racine:"שׁ.ו.ב",cat:"rabbinique",para:"aharei",src:"Commentaire A'harei Mot",note:"Terme central absent du texte biblique mais omniprésent dans les commentaires. Racine שׁ.ו.ב = retourner. La techouva n'est pas une punition mais un retour volontaire vers Dieu."},
+  // ─── KEDOCHIM — Biblique ───
+  {mot:"קְדֹשִׁים",translit:"Kedochim",trad:"Saints / séparés",racine:"ק.ד.שׁ",cat:"biblique",para:"kedochim",src:"Lév.19:2",note:"Pluriel de קָדוֹשׁ. Donne son nom à la paracha. Rachi : 'Soyez séparés des relations interdites et de la transgression.' La sainteté commence par la séparation du mal."},
+  {mot:"אִמּוֹ וְאָבִיו",translit:"Immo ve-aviv",trad:"Sa mère et son père",racine:"א.מ / א.ב",cat:"biblique",para:"kedochim",src:"Lév.19:3",note:"L'ordre inhabituel (mère avant père) : Rachi explique que l'Écriture inverse l'ordre naturel car on respecte davantage son père, et elle veut souligner l'obligation de respecter aussi sa mère."},
+  {mot:"אֱלִילִים",translit:"Elilim",trad:"Idoles / néants",racine:"א.ל.ל",cat:"biblique",para:"kedochim",src:"Lév.19:4",note:"Rachi : terme venant de אַל = rien, ce qui ne vaut rien. Traduction délibérément dégradante des idoles. Distinct de אֱלֹהִים (Dieu) malgré la ressemblance phonétique."},
+  {mot:"פֵּאָה",translit:"Péa",trad:"Coin du champ (laissé aux pauvres)",racine:"פ.א.ה",cat:"biblique",para:"kedochim",src:"Lév.19:9",note:"Obligation de laisser un coin du champ non récolté pour les pauvres et les étrangers. Donne son nom à un traité entier de la Michna (Péah) détaillant ces lois agricoles."},
+  {mot:"לֶקֶט",translit:"Leket",trad:"Glanure (épis tombés à laisser aux pauvres)",racine:"ל.ק.ט",cat:"biblique",para:"kedochim",src:"Lév.19:9",note:"1 ou 2 épis tombés pendant la moisson appartiennent aux pauvres. 3 épis ou plus peuvent être repris. Rachi : 'לֶקֶט = ce qui tombe de la main pendant la moisson.'"},
+  {mot:"לֹא תִגְנֹבוּ",translit:"Lo tignovu",trad:"Vous ne volerez pas",racine:"ג.נ.ב",cat:"biblique",para:"kedochim",src:"Lév.19:11",note:"Rachi distingue de לֹא תִגְנֹב des Dix Paroles (Exode 20) : ici c'est le vol de biens matériels; là-bas c'est le vol de personnes (enlèvement). Le contexte détermine le sens."},
+  {mot:"לֹא תַעֲמֹד",translit:"Lo ta'amod",trad:"Tu ne te tiendras pas",racine:"ע.מ.ד",cat:"biblique",para:"kedochim",src:"Lév.19:16",note:"לֹא תַעֲמֹד עַל דַּם רֵעֶךָ = 'tu ne resteras pas passif face au sang de ton prochain.' Obligation positive d'intervenir pour sauver une vie en danger, selon Rachi et la Halakha."},
+  {mot:"הוֹכֵחַ תּוֹכִיחַ",translit:"Hokhe'ah tokhia'h",trad:"Tu réprimanderas assurément",racine:"י.כ.ח",cat:"biblique",para:"kedochim",src:"Lév.19:17",note:"Infinitif absolu + forme conjuguée = intensification. Construction caractéristique de l'hébreu biblique pour insister. Rachi : la réprimande doit être privée et répétée, sans humilier publiquement."},
+  {mot:"וְאָהַבְתָּ",translit:"Ve-ahavta",trad:"Et tu aimeras",racine:"א.ה.ב",cat:"biblique",para:"kedochim",src:"Lév.19:18",note:"Verbe א.ה.ב au qal parfait avec vav conversif. Apparaît aussi dans Deut.6:5 (amour de Dieu) et Lév.19:34 (amour du converti). Rabbi Akiva : 'Grand principe de la Torah.'"},
+  {mot:"כִּלְאַיִם",translit:"Kil'ayim",trad:"Croisement d'espèces interdites",racine:"כ.ל.א",cat:"biblique",para:"kedochim",src:"Lév.19:19",note:"Interdiction de croiser animaux, semences, ou fibres textiles de nature différente. Rachi : 'Ce sont des décrets du Roi dont la raison dépasse notre entendement.' Catégorie des חֻקִּים (décrets)."},
+  {mot:"שַׁעַטְנֵז",translit:"Cha'atnez",trad:"Mélange de laine et de lin interdit",racine:"שׁ.ע.ט.נ.ז",cat:"biblique",para:"kedochim",src:"Lév.19:19",note:"Rachi : acronyme de שׁוּעַ טָווּי וְנוּז = cardé, filé et tissé ensemble. Les kabbbalistes y voient la fusion interdite de deux énergies contraires (laine = animal / lin = végétal)."},
+  {mot:"עָרְלָתוֹ",translit:"'Orlato",trad:"Son imprégnation / sa partie interdite",racine:"ע.ר.ל",cat:"biblique",para:"kedochim",src:"Lév.19:23",note:"Fruits des 3 premières années d'un arbre planté sont interdits. La racine ע.ר.ל signifie aussi 'prépuce' (circoncision). Rachi : 'Bloquez sa production, comme si elle était bouchée.'"},
+  {mot:"הִלּוּלִים",translit:"Hiloullim",trad:"Louanges / célébration de la 4e année",racine:"ה.ל.ל",cat:"biblique",para:"kedochim",src:"Lév.19:24",note:"Racine ה.ל.ל = louer (donne הַלְלוּיָהּ). Les fruits de la 4e année sont apportés à Jérusalem pour être consommés dans la joie et la louange divine. Lié au concept de מַעֲשֵׂר שֵׁנִי."},
+  {mot:"זָקֵן",translit:"Zaken",trad:"Vieillard / savant en Torah",racine:"ז.ק.נ",cat:"biblique",para:"kedochim",src:"Lév.19:32",note:"Rachi : זָקֵן = זֶה שֶׁקָּנָה חָכְמָה = 'celui qui a acquis la sagesse.' Non pas tout vieillard, mais le sage. D'où l'obligation de se lever ne s'applique qu'en présence d'un érudit."},
+  {mot:"מֹאזְנֵי צֶדֶק",translit:"Mozné tsedek",trad:"Balances justes",racine:"א.ז.נ / צ.ד.ק",cat:"biblique",para:"kedochim",src:"Lév.19:36",note:"Litt. 'balances de justice'. La justice dans le commerce est comparée à la justice dans le jugement. Rachi : Dieu qui a sanctifié Israël en Égypte punira ceux qui utilisent de faux poids."},
+  // ─── KEDOCHIM — Araméen ───
+  {mot:"קַדִּישִׁין",translit:"Kaddichin",trad:"Saints (araméen pluriel)",racine:"ק.ד.שׁ",cat:"arameen",para:"kedochim",src:"Onkelos 19:2",note:"Forme araméenne plurielle de קָדוֹשׁ. L'état emphatique araméen קַדִּישִׁין correspond au pluriel hébreu קְדֹשִׁים. Montre l'identité des racines sémitiques entre les deux langues."},
+  {mot:"דַּחֲלִין",translit:"Da'hhalin",trad:"Ils craindront (araméen)",racine:"ד.ח.ל",cat:"arameen",para:"kedochim",src:"Onkelos 19:3",note:"Équivalent araméen de תִּירְאוּ (hébreu). La racine araméenne ד.ח.ל = craindre (différente de י.ר.א en hébreu). Ce verbe araméen a survécu dans le judéo-arabe et le judéo-persan."},
+  {mot:"לְמֵיכַל",translit:"Le-mékhal",trad:"Pour manger (araméen infinitif)",racine:"א.כ.ל",cat:"arameen",para:"kedochim",src:"Onkelos 19:25",note:"Infinitif araméen construit avec לְ. La racine א.כ.ל est commune à l'hébreu et à l'araméen. L'infinitif araméen se construit différemment : מֵיכַל vs l'infinitif hébreu לֶאֱכֹל."},
+  {mot:"עֵצַת חִטְאִין",translit:"'Etsat hita'in",trad:"Conseil de péchés (araméen)",racine:"ח.ט.א",cat:"arameen",para:"kedochim",src:"Onkelos 19:17",note:"Traduction araméenne de זִמָּה (hébreu = intrigue malfaisante). L'Onkelos interprète plutôt qu'il ne traduit littéralement, révélant sa dimension herméneutique au-delà de la simple traduction."},
+  // ─── KEDOCHIM — Rabbinique ───
+  {mot:"הַקְהֵל",translit:"Hakhel",trad:"Assemblée générale",racine:"ק.ה.ל",cat:"rabbinique",para:"kedochim",src:"Rachi 19:2",note:"Rachi : la paracha Kedochim a été enseignée en assemblée générale (בְּהַקְהֵל) car la majorité des lois de la Torah y sont contenues. C'est l'une des rares sections enseignées ainsi."},
+  {mot:"פְּרוּשִׁים",translit:"Perouchim",trad:"Séparés / abstinents (d'où 'Pharisiens')",racine:"פ.ר.שׁ",cat:"rabbinique",para:"kedochim",src:"Rachi 19:2",note:"Rachi : קְדֹשִׁים תִּהְיוּ = 'soyez des פְּרוּשִׁים'. Le mot Pharisien (grec Φαρισαῖοι) vient de פָּרוּשׁ = séparé. Dans le judaïsme rabbinique, ce terme est positif : séparé du péché."},
+  {mot:"אוֹנָאַת דְּבָרִים",translit:"Ona'at devarim",trad:"Blessure par les paroles",racine:"א.נ.ה / ד.ב.ר",cat:"rabbinique",para:"kedochim",src:"Rachi 19:33",note:"Terme halakhique : interdiction de blesser autrui verbalement. Rachi : 'Ne dis pas au converti : hier tu adorais des idoles.' La blessure verbale est considérée plus grave que la blessure financière."},
+  {mot:"עֵין הָרָע",translit:"'Ayin hara",trad:"Le mauvais œil",racine:"ע.י.נ / ר.ע.ע",cat:"rabbinique",para:"kedochim",src:"Rachi 19:15",note:"Expression rabbinique pour la jalousie maléfique. Dans les commentaires, ce concept explique pourquoi certaines bonnes choses ne doivent pas être étalées publiquement. Très présent dans la littérature talmudique."},
+  {mot:"כֶּלֶב",translit:"Kelev",trad:"Chien / serviteur servile",racine:"כ.ל.ב",cat:"rabbinique",para:"kedochim",src:"Rachi 19:4",note:"Rachi utilise l'étymologie populaire כֶּלֶב = כֻּלּוֹ לֵב = 'tout cœur' pour expliquer la loyauté totale. Cette technique d'étymologie homilétique est caractéristique du style de Rachi."},
+  // ─── KEDOCHIM — Commentaire Loubavitch ───
+  {mot:"אֵין קַטֵּגוֹר נַעֲשֶׂה סַנֵּגוֹר",translit:"Ein kategor na'ase sannegor",trad:"Un accusateur ne peut devenir défenseur",racine:"–",cat:"rabbinique",para:"aharei",src:"Rachi 16:4 (Loubavitch)",note:"Principe juridique talmudique appliqué aux vêtements du Grand Prêtre : l'or rappelle le péché du veau d'or (accusateur) et ne peut donc représenter Israël au Saint des Saints (rôle du défenseur)."},
+  {mot:"נֵר יְהֹוָה נִשְׁמַת אָדָם",translit:"Ner Adonaï nichmat adam",trad:"La lampe de l'Éternel est l'âme de l'homme",racine:"נ.ר / נ.שׁ.מ",cat:"rabbinique",para:"kedochim",src:"Prov.20:27 cité dans commentaire",note:"Verset clé cité dans les commentaires de style loubavitch pour expliquer la sainteté humaine. L'âme humaine est comme une flamme qui éclaire depuis l'intérieur de la matière."},
+  // ── TRANCHE 2 : A'HAREI MOT supplémentaires ──
+  {mot:"הַמַּחְתָּה",translit:"HaMahtah",trad:"La pelle à braises",racine:"ח.ת.ה",cat:"biblique",para:"aharei",src:"Lév.16:12",note:"Pelle utilisée par le Grand Prêtre pour transporter les braises de l'autel dans le Saint des Saints. Rachi précise : les braises doivent venir du côté ouest de l'autel, face à l'Éternel."},
+  {mot:"קְטֹרֶת",translit:"Kettoret",trad:"Encens",racine:"ק.ט.ר",cat:"biblique",para:"aharei",src:"Lév.16:12",note:"Racine ק.ט.ר = brûler (en dégageant de la fumée). L'encens produit un nuage qui 'couvre' le couvercle de l'Arche. Rachi : l'encens à Yom Kippour doit être finement broyé — plus fin que d'habitude."},
+  {mot:"דַּקָּה",translit:"Dakka",trad:"Très finement broyé",racine:"ד.ק.ק",cat:"biblique",para:"aharei",src:"Lév.16:12",note:"Rachi : la veille de Yom Kippour, l'encens était remis dans le mortier pour être broyé encore plus fin que le reste de l'année. Le doublement de la finesse symbolise la profondeur du service de ce jour."},
+  {mot:"וְהִזָּה",translit:"Ve-hizza",trad:"Et il aspergera",racine:"נ.ז.ה",cat:"biblique",para:"aharei",src:"Lév.16:14",note:"Hifil de נ.ז.ה = asperger, faire jaillir. Le Grand Prêtre asperge le sang du taureau une fois vers le haut et sept fois vers le bas. Cette gestuelle précise est codifiée avec exactitude dans le Talmud."},
+  {mot:"אֶרֶץ גְּזֵרָה",translit:"Erets gezera",trad:"Terrain coupé / escarpement",racine:"ג.ז.ר",cat:"biblique",para:"aharei",src:"Lév.16:22",note:"Expression désignant l'emplacement d'Azazel. Rachi : terrain rocheux et coupé, falaise élevée. Racine ג.ז.ר = couper, décider. Donne aussi גְּזֵרָה = décret rabbinic (chose décidée)."},
+  {mot:"וְשִׁלַּח",translit:"Ve-chilla'h",trad:"Et il enverra",racine:"שׁ.ל.ח",cat:"biblique",para:"aharei",src:"Lév.16:21",note:"Piel de שׁ.ל.ח = envoyer, libérer. Le bouc émissaire est 'envoyé' au désert. Même racine que שְׁלִיחַ (émissaire, envoyé). Le Talmud décrit un homme désigné à l'avance pour cette mission."},
+  {mot:"עִתִּי",translit:"'Itti",trad:"Désigné / préparé à l'avance",racine:"ע.ת.ת",cat:"biblique",para:"aharei",src:"Lév.16:21",note:"Rachi : הַמּוּכָן לְכָךְ מִיּוֹם אֶתְמוֹל = 'celui qui a été préparé pour cela dès la veille'. Terme rare désignant la personne spécialement assignée à mener le bouc au désert."},
+  {mot:"גֵּר",translit:"Ger",trad:"Converti / étranger résidant",racine:"ג.ו.ר",cat:"biblique",para:"aharei",src:"Lév.16:29",note:"Racine ג.ו.ר = séjourner temporairement. Le גֵּר est celui qui a rejoint le peuple juif. La Torah mentionne 36 fois l'obligation d'aimer le גֵּר, plus que tout autre commandement social."},
+  {mot:"נֶפֶשׁ הַבָּשָׂר",translit:"Nefech habasar",trad:"L'âme de la chair",racine:"נ.פ.שׁ / ב.שׂ.ר",cat:"biblique",para:"aharei",src:"Lév.17:11",note:"Expression philosophique unique : l'âme animale réside dans le sang. Fondement de l'interdiction de consommer le sang. Le commentaire loubavitch l'étend à la nature de l'âme humaine."},
+  {mot:"שְׁכִינָה",translit:"Chekhina",trad:"Présence divine immanente",racine:"שׁ.כ.נ",cat:"rabbinique",para:"aharei",src:"Rachi 16:16",note:"Terme rabbinique (absent du texte biblique) désignant la Présence divine qui 'habite' parmi le peuple. Même racine que מִשְׁכָּן (Tabernacle). Rachi : 'Dieu habite avec eux même dans leur impureté.'"},
+  // ── TRANCHE 2 : KEDOCHIM supplémentaires ──
+  {mot:"עוֹלֵלוֹת",translit:"'Olelot",trad:"Jeunes grappes non mûres",racine:"ע.ל.ל",cat:"biblique",para:"kedochim",src:"Lév.19:10",note:"Grappes qui n'ont pas de grappe principale (כָּתֵף) ni de sarments pendants (נָטֵף). Rachi : ce qui ne ressemble pas à une vraie grappe. Ces grappes doivent être laissées aux pauvres comme le לֶקֶט."},
+  {mot:"פֶּרֶט",translit:"Peret",trad:"Raisins épars tombés",racine:"פ.ר.ט",cat:"biblique",para:"kedochim",src:"Lév.19:10",note:"Grains de raisin tombés un par un pendant la vendange. Racine פ.ר.ט = séparer en petits morceaux. Ces grains tombés appartiennent aux pauvres. Distinct des grappes entières (עוֹלֵלוֹת)."},
+  {mot:"לֹא תְכַחֲשׁוּ",translit:"Lo tekhachavu",trad:"Vous ne nierez pas faussement",racine:"כ.ח.שׁ",cat:"biblique",para:"kedochim",src:"Lév.19:11",note:"Racine כ.ח.שׁ = nier, mentir sur une réalité. Rachi enchaîne les fautes : vol → négation → mensonge → faux serment. Chacune découle logiquement de la précédente, montrant la spirale de la malhonnêteté."},
+  {mot:"לֹא תִשָּׁבְעוּ",translit:"Lo tichabevu",trad:"Vous ne jurerez pas faussement",racine:"שׁ.ב.ע",cat:"biblique",para:"kedochim",src:"Lév.19:12",note:"Racine שׁ.ב.ע = jurer (sept fois, comme garantie absolue). Le faux serment profane le Nom divin (חִלּוּל הַשֵּׁם). Rachi : cela découle de la chaîne vol-négation-mensonge."},
+  {mot:"רָכִיל",translit:"Rakhil",trad:"Colportage / médisance",racine:"ר.כ.ל",cat:"biblique",para:"kedochim",src:"Lév.19:16",note:"Rachi : terme venant de רֶגֶל (pied) — celui qui va de maison en maison épier. Le colportage (lashon hara) est considéré comme un péché grave car il 'tue' trois personnes selon le Talmud."},
+  {mot:"נָקַם",translit:"Nakam",trad:"Se venger",racine:"נ.ק.מ",cat:"biblique",para:"kedochim",src:"Lév.19:18",note:"Rachi donne l'exemple : A refuse de prêter sa faucille à B. Le lendemain B refuse de prêter sa hache à A — c'est נְקִימָה (vengeance). Garder le ressentiment sans agir = נְטִירָה."},
+  {mot:"נָטַר",translit:"Natar",trad:"Garder rancune",racine:"נ.ט.ר",cat:"biblique",para:"kedochim",src:"Lév.19:18",note:"Rachi : A demande la hache de B, B refuse. Le lendemain B demande la faucille de A — A la lui donne en disant 'je ne suis pas comme toi'. Garder le souvenir du tort = נְטִירָה, distinct de la vengeance active."},
+  {mot:"מוֹלֶךְ",translit:"Mole'h",trad:"Idole Mole'h (culte interdit)",racine:"מ.ל.כ",cat:"biblique",para:"kedochim",src:"Lév.20:2",note:"Rachi : idolâtrie consistant à faire passer un enfant entre deux bûchers allumés. Racine מ.ל.כ = roi (la même que מֶלֶךְ). Culte cannanéen mentionné aussi dans 2 Rois 23:10 à Guéhinnom."},
+  {mot:"אוֹב",translit:"Ov",trad:"Divination par un cadavre (nécromancien)",racine:"א.ו.ב",cat:"biblique",para:"kedochim",src:"Lév.20:6",note:"Rachi : le בַּעַל אוֹב parle depuis son aisselle en y soutenant un cadavre. Terme de magie interdite. Saül consulte la femme au אוֹב d'En-Dor (1 Sam 28). Punition : retranchement."},
+  {mot:"יִדְּעֹנִי",translit:"Yide'oni",trad:"Devin (os dans la bouche)",racine:"י.ד.ע",cat:"biblique",para:"kedochim",src:"Lév.20:27",note:"Rachi : celui qui place l'os d'un animal appelé יַדּוּעַ dans sa bouche, et l'os parle. Racine י.ד.ע = savoir, connaître. Forme de divination interdite liée à la prétendue connaissance de l'avenir."},
+  // ── TRANCHE 3 : A'HAREI MOT ──
+  {mot:"וְנִכְרְתָה",translit:"Ve-nikhreta",trad:"Et elle sera retranchée",racine:"כ.ר.ת",cat:"biblique",para:"aharei",src:"Lév.17:4",note:"Racine כ.ר.ת = couper, retrancher. La כָּרֵת (retranchement) est une punition divine : mourir avant son heure et sans laisser de descendance. Distinct de la peine de mort humaine (מִיתַת בֵּית דִּין)."},
+  {mot:"חֻקַּת עוֹלָם",translit:"Hukkat olam",trad:"Loi éternelle",racine:"ח.ק.ק",cat:"biblique",para:"aharei",src:"Lév.16:29",note:"Expression récurrente dans les lois de Yom Kippour. חֻקָּה = décret gravé (ח.ק.ק = graver). עוֹלָם = éternité. Garantit la pérennité du rite même en l'absence du Temple."},
+  {mot:"אֶת-פָּנַי",translit:"Et-panay",trad:"Mon regard / Ma face",racine:"פ.נ.ה",cat:"biblique",para:"kedochim",src:"Lév.20:3",note:"Rachi : פְּנַאי שֶׁלִּי, פּוֹנֶה אֲנִי מִכָּל עֲסָקַי וְעוֹסֵק בּוֹ = Je détourne Mon attention de tout et Me consacre à lui. Expression anthropomorphique de l'attention punitive divine."},
+  {mot:"מְרַחֵק",translit:"Mera'hek",trad:"Mis de côté / interdit (araméen)",racine:"ר.ח.ק",cat:"arameen",para:"kedochim",src:"Onkelos 19:7",note:"Terme araméen désignant un sacrifice déclaré nul (פִּגּוּל en hébreu). Racine ר.ח.ק = être éloigné. L'Onkelos traduit un concept hébreu abstrait par une métaphore de distance."},
+  {mot:"טַרְטִיָּאוֹת",translit:"Tartiyaot",trad:"Représentations théâtrales",racine:"–",cat:"rabbinique",para:"kedochim",src:"Rachi 18:3",note:"Terme d'origine grecque (θέατρον). Rachi l'utilise pour expliquer les coutumes des nations interdites. Témoigne de la pénétration de la culture hellénistique en Palestine à l'époque talmudique."},
+  {mot:"אִצְטַדְיָאוֹת",translit:"Itsttadiyaot",trad:"Arènes sportives (stades)",racine:"–",cat:"rabbinique",para:"kedochim",src:"Rachi 18:3",note:"Du grec στάδιον. Rachi cite les jeux de cirque comme exemples des coutumes des nations interdites. Montre la réalité socio-culturelle de l'époque talmudique dans les commentaires rabbiniques."},
+  {mot:"מִקְוֶה",translit:"Mikvé",trad:"Bassin de purification rituelle",racine:"ק.ו.ה",cat:"rabbinique",para:"aharei",src:"Rachi 16:24",note:"Racine ק.ו.ה = rassembler (les eaux). Bassin d'eau naturelle pour l'immersion purificatrice. Le Grand Prêtre s'immerge dans un mikvé à l'intérieur de la cour à Yom Kippour selon Rachi."},
+  {mot:"לַחֵי עָלְמָא",translit:"Le-hayyé alma",trad:"Pour la vie éternelle (araméen)",racine:"ח.י.י",cat:"arameen",para:"kedochim",src:"Onkelos 18:5",note:"Version araméenne de וָחַי בָּהֶם. Le Targoum précise que vivre par les commandements signifie la vie dans le monde futur. Interprétation théologique importante de l'Onkelos."},
+  {mot:"פִּגּוּל",translit:"Piggoul",trad:"Sacrifice invalide / abominable",racine:"פ.ג.ל",cat:"biblique",para:"kedochim",src:"Lév.19:7",note:"Sacrifice rendu nul par une intention exprimée de le consommer hors du temps prescrit. Rachi cite Isaïe 65:4. Terme technique de la loi sacrificielle, unique à l'hébreu biblique."},
+  {mot:"נוֹתָר",translit:"Notar",trad:"Reste du sacrifice interdit",racine:"י.ת.ר",cat:"rabbinique",para:"kedochim",src:"Rachi 19:8",note:"Chair sacrificielle restante après le délai prescrit. Racine י.ת.ר = rester, surplus. Distinct du פִּגּוּל (intention invalide dès l'abattage). Le נוֹתָר doit être brûlé selon la Halakha."},
+  // ── TRANCHE 3 : KEDOCHIM ──
+  {mot:"שִׁכְחָה",translit:"Chikhhhha",trad:"Gerbe oubliée (pour les pauvres)",racine:"שׁ.כ.ח",cat:"biblique",para:"kedochim",src:"Deut.24:19",note:"Gerbe oubliée dans le champ pendant la moisson, appartenant aux pauvres. Racine שׁ.כ.ח = oublier. Triade des dons agricoles : פֵּאָה (coin), לֶקֶט (glanure), שִׁכְחָה (oubli)."},
+  {mot:"עָנִי",translit:"'Ani",trad:"Pauvre / indigent",racine:"ע.נ.ה",cat:"biblique",para:"kedochim",src:"Lév.19:10",note:"Racine ע.נ.ה III = être courbé, opprimé. Distinct de אֶבְיוֹן (celui qui manque de tout). La Torah mentionne l'עָנִי et le גֵּר ensemble car tous deux manquent de propriété foncière."},
+  {mot:"שָׂכִיר",translit:"Sakhir",trad:"Travailleur salarié journalier",racine:"שׂ.כ.ר",cat:"biblique",para:"kedochim",src:"Lév.19:13",note:"Racine שׂ.כ.ר = louer, rémunérer. L'interdiction de retenir le salaire (לֹא תָלִין) protège le journalier. Rachi : le texte parle du journalier dont le salaire est dû au coucher du soleil."},
+  {mot:"חֵרֵשׁ",translit:"Héresh",trad:"Sourd",racine:"ח.ר.שׁ",cat:"biblique",para:"kedochim",src:"Lév.19:14",note:"Rachi : l'interdit de maudire un sourd s'étend à tout être vivant. Le sourd est cité pour montrer qu'on n'a aucune excuse. Extension : tout ce qui est vivant est protégé, même s'il ne peut entendre la malédiction."},
+  {mot:"כִּסּוּי הַדָּם",translit:"Kissouy hadam",trad:"Recouvrement rituel du sang",racine:"כ.ס.ה",cat:"rabbinique",para:"aharei",src:"Rachi 17:13",note:"Obligation de recouvrir de terre le sang des animaux sauvages et des oiseaux après l'abattage. Le sang représentant la vie (נֶפֶשׁ), il doit être rendu à la terre. Racine כ.ס.ה = couvrir."},
+  {mot:"הֶפְקֵר",translit:"Hefker",trad:"Bien sans propriétaire / abandonné",racine:"פ.ק.ר",cat:"rabbinique",para:"kedochim",src:"contexte Lév.19:9",note:"Bien déclaré sans propriétaire, accessible à tous. La Torah enseigne que le propriétaire n'a pas de droit absolu sur sa récolte — une partie revient aux pauvres par obligation divine."},
+  {mot:"חִלּוּל הַשֵּׁם",translit:"Hilloul hachem",trad:"Profanation du Nom divin",racine:"ח.ל.ל",cat:"rabbinique",para:"kedochim",src:"Rachi 19:12",note:"Contraire de קִדּוּשׁ הַשֵּׁם (sanctification du Nom). Le faux serment profane le Nom de Dieu. Concept majeur : toute action discréditable par un Juif constitue un חִלּוּל הַשֵּׁם selon la Halakha."},
+  {mot:"עֲרִירִים",translit:"'Arariyyim",trad:"Sans descendance / stériles",racine:"ע.ר.ר",cat:"biblique",para:"kedochim",src:"Lév.20:20",note:"Onkelos : בְּלָא וְלָד = sans enfant. Rachi distingue deux cas : s'ils ont des enfants maintenant, ils les enterreront de leur vivant ; s'ils n'en ont pas, ils mourront ainsi. Double sens de la malédiction."},
+  {mot:"מִשְׁפָּחָה",translit:"Michpa'ha",trad:"Famille / clan",racine:"שׁ.פ.ח",cat:"biblique",para:"kedochim",src:"Lév.20:5",note:"Rachi (R. Chimon) : la famille couvre le fautif. Il n'y a pas de famille comptant un percepteur sans que tous soient percepteurs. Principe de responsabilité collective familiale dans la jurisprudence rabbinique."},
+  {mot:"בִּיאָה",translit:"Bi'a",trad:"Entrée / union charnelle (terme halakhique)",racine:"ב.ו.א",cat:"rabbinique",para:"aharei",src:"Rachi 20:20",note:"Terme halakhique désignant les relations conjugales. Racine ב.ו.א = venir, entrer. Rachi utilise ce terme technique pour distinguer différents degrés de relations interdites et leurs peines respectives."},
+  // ── TRANCHE 4 : A'HAREI MOT ──
+  {mot:"הַמִּזְבֵּחַ",translit:"HaMizbéa'h",trad:"L'autel",racine:"ז.ב.ח",cat:"biblique",para:"aharei",src:"Lév.16:12",note:"Racine ז.ב.ח = sacrifier, abattre. Le מִזְבֵּחַ est la table de pierre ou métal sur laquelle on offre les sacrifices. À Yom Kippour le Grand Prêtre prend les braises de l'autel extérieur pour l'encens du Saint des Saints."},
+  {mot:"קְדֵשֶׁת",translit:"Kedeshet",trad:"Prostituée sacrée",racine:"ק.ד.שׁ",cat:"biblique",para:"aharei",src:"Lév.19:29",note:"Paradoxe linguistique : même racine ק.ד.שׁ que קָדוֹשׁ (saint). La prostitution sacrée était une pratique cananéenne. Rachi : qui prostitue sa fille profane la terre entière."},
+  {mot:"נַחֲשׁ",translit:"Nahhach",trad:"Présage / divination par les oiseaux",racine:"נ.ח.שׁ",cat:"biblique",para:"kedochim",src:"Lév.19:26",note:"Racine נ.ח.שׁ = observer les présages. Rachi : ceux qui tirent des présages de la chute d'un pain, du chant des oiseaux ou d'un renard qui coupe le chemin. Interdit car nie la Providence divine."},
+  {mot:"עוֹנֵן",translit:"'Onén",trad:"Pratiquer la magie du moment",racine:"ע.נ.נ",cat:"biblique",para:"kedochim",src:"Lév.19:26",note:"Racine ע.נ.נ = nuage, ombre. Rachi : dire 'tel jour est propice pour commencer ce travail, telle heure est mauvaise pour sortir.' Interdiction de croire en la magie des heures et des moments."},
+  {mot:"כֶּתֶר",translit:"Kéter",trad:"Couronne",racine:"כ.ת.ר",cat:"rabbinique",para:"kedochim",src:"Avot 4:13 cité dans contexte",note:"Les trois couronnes selon les Pirké Avot : כֶּתֶר תּוֹרָה (couronne de Torah), כֶּתֶר כְּהֻנָּה (sacerdoce), כֶּתֶר מַלְכוּת (royauté). La couronne de la bonne réputation les surpasse toutes."},
+  {mot:"בְּגָדִים",translit:"Begadim",trad:"Vêtements / habits sacerdotaux",racine:"ב.ג.ד",cat:"biblique",para:"aharei",src:"Lév.16:4",note:"Les quatre vêtements de lin du Grand Prêtre à Yom Kippour : tunique, caleçons, ceinture, turban. Distinct des huit vêtements ordinaires. Rachi : pas d'or car l'accusateur ne peut devenir défenseur."},
+  {mot:"חֶסֶד",translit:"Hessed",trad:"Bonté / grâce / amour loyal",racine:"ח.ס.ד",cat:"biblique",para:"kedochim",src:"Lév.20:17",note:"Dans ce contexte Rachi traduit comme 'honte' (sens araméen : חִסּוּדָא). Ailleurs הֶסֶד désigne la bonté inépuisable. Terme central de la théologie juive : l'amour loyal de Dieu pour Son peuple."},
+  {mot:"תֶּבֶל",translit:"Tével",trad:"Perversion / mélange contre nature",racine:"ב.ל.ל",cat:"biblique",para:"aharei",src:"Lév.18:23",note:"Rachi : deux sens — 1) honte et impureté 2) mélange (בְּלִילָה) de la semence humaine et animale. Le mot תֵּבֵל (monde) a la même racine — le monde est un 'mélange' de ciel et terre."},
+  {mot:"כִּיּוֹר",translit:"Kiyyor",trad:"Bassin d'ablutions du Tabernacle",racine:"כ.ו.ר",cat:"biblique",para:"aharei",src:"Exode 30:17 cité par Rachi 16:4",note:"Grand bassin de bronze dans la cour du Tabernacle pour le lavage des mains et des pieds des prêtres. Rachi : avant chaque changement de vêtements à Yom Kippour le Grand Prêtre se lave au kiyyor."},
+  {mot:"שְׂרֵפָה",translit:"Sréfa",trad:"Combustion / mort par le feu",racine:"שׂ.ר.פ",cat:"biblique",para:"kedochim",src:"Lév.20:14",note:"L'une des quatre peines capitales du tribunal : brûlé, étranglé, décapité, lapidé. Rachi explique que la שְׂרֵפָה se fait en faisant couler du métal fondu dans la bouche — non par immolation physique."},
+  // ── TRANCHE 4 : KEDOCHIM ──
+  {mot:"גֵּר תּוֹשָׁב",translit:"Ger tochav",trad:"Étranger résident (non-Juif pieux)",racine:"ג.ו.ר / י.שׁ.ב",cat:"rabbinique",para:"kedochim",src:"contexte Lév.19:33",note:"Terme halakhique désignant le non-Juif qui accepte les sept commandements noachiques. Différent du גֵּר צֶדֶק (converti complet). Bénéficie de protections juridiques selon la Halakha."},
+  {mot:"קִדּוּשׁ הַשֵּׁם",translit:"Kiddouch hachem",trad:"Sanctification du Nom divin",racine:"ק.ד.שׁ / שׁ.מ.מ",cat:"rabbinique",para:"kedochim",src:"contexte Lév.20:7",note:"Contraire de חִלּוּל הַשֵּׁם. Toute action honorable d'un Juif constitue un קִדּוּשׁ הַשֵּׁם. Dans les cas extrêmes : mourir plutôt que de transgresser les trois interdits cardinaux."},
+  {mot:"שְׁלֵמִים",translit:"Chélamim",trad:"Offrande de paix / sacrifice de communion",racine:"שׁ.ל.מ",cat:"biblique",para:"kedochim",src:"Lév.19:5",note:"Racine שׁ.ל.מ = être entier, complet, en paix. Sacrifice partagé entre Dieu (parties brûlées), les prêtres (poitrine et cuisse) et l'offrant (reste). Exprime la paix entre l'homme et Dieu."},
+  {mot:"לִרְצֹנְכֶם",translit:"Lirtsonnekhem",trad:"Pour être agréé / à votre convenance",racine:"ר.צ.ה",cat:"biblique",para:"kedochim",src:"Lév.19:5",note:"Rachi : תְּחִלַּת זְבִיחָתוֹ תְּהֵא עַל מְנַת נַחַת רוּחַ = dès l'abattage l'intention doit être d'être agréé. Si on pense manger le sacrifice à un mauvais moment cela le disqualifie immédiatement."},
+  {mot:"עֵדֻת",translit:"'Édout",trad:"Témoignage / Tables du Témoignage",racine:"ע.ד.ה",cat:"biblique",para:"aharei",src:"Lév.16:13",note:"Les Tables de la Loi dans l'Arche sont appelées לוּחוֹת הָעֵדֻת = Tables du Témoignage. עֵדוּת = témoignage, attestation. La présence de l'Arche dans le Saint des Saints témoigne de l'Alliance."},
+  {mot:"מִצְנֶפֶת",translit:"Mitznéfet",trad:"Turban sacerdotal",racine:"צ.נ.פ",cat:"biblique",para:"aharei",src:"Lév.16:4",note:"Couvre-chef du Grand Prêtre. À Yom Kippour : turban de lin simple. Les autres jours : turban de lin brodé plus élaboré. Rachi cite l'araméen יָחֵת בְּרֵישֵׁהּ = il posera sur sa tête."},
+  {mot:"אַבְנֵט",translit:"Avnet",trad:"Ceinture sacerdotale",racine:"א.ב.נ",cat:"biblique",para:"aharei",src:"Lév.16:4",note:"Ceinture portée par le Grand Prêtre. À Yom Kippour : ceinture de lin blanc simple. Les autres jours : ceinture tissée de fils colorés. Fait partie des quatre vêtements de lin du service intérieur."},
+  {mot:"כֻּתֹּנֶת",translit:"Kuttonet",trad:"Tunique sacerdotale",racine:"כ.ת.נ",cat:"biblique",para:"aharei",src:"Lév.16:4",note:"Tunique longue portée à même la peau. Même mot que la tunique de Joseph (כְּתֹנֶת פַּסִּים). À Yom Kippour : de lin blanc pur. Racine peut-être akkadienne : kitinnu = vêtement de lin."},
+  {mot:"חֻקִּים וּמִשְׁפָּטִים",translit:"Hukkim u-michpatim",trad:"Décrets et statuts",racine:"ח.ק.ק / שׁ.פ.ט",cat:"biblique",para:"kedochim",src:"Lév.19:37",note:"Distinction fondamentale : מִשְׁפָּטִים = lois rationnelles (ne pas tuer, ne pas voler) que la raison approuverait même sans révélation. חֻקִּים = décrets divins dont la raison échappe à l'entendement humain."},
+  {mot:"וָחַי בָּהֶם",translit:"Va-hhay bahem",trad:"Et il vivra par eux",racine:"ח.י.י",cat:"biblique",para:"aharei",src:"Lév.18:5",note:"Principe cardinal : וָחַי בָּהֶם וְלֹא שֶׁיָּמוּת בָּהֶם = il vivra par eux et ne mourra pas par eux. Fondement du פִּקּוּחַ נֶפֶשׁ (sauvetage de vie qui prime presque tous les commandements)."},
+  // ── TRANCHES 5-8 : A'HAREI MOT biblique ──
+  {mot:"מִקְדָּשׁ",translit:"Mikdach",trad:"Sanctuaire / Temple",racine:"ק.ד.שׁ",cat:"biblique",para:"aharei",src:"Lév.16:33",note:"Racine ק.ד.שׁ = sanctifier. Le מִקְדָּשׁ est le lieu rendu saint par excellence. À Yom Kippour le Grand Prêtre expie pour le מִקְדַּשׁ הַקֹּדֶשׁ (Saint des Saints), l'אֹהֶל מוֹעֵד et l'autel."},
+  {mot:"אֹהֶל מוֹעֵד",translit:"Ohel Mo'ed",trad:"Tente de la Rencontre",racine:"א.ה.ל / י.ע.ד",cat:"biblique",para:"aharei",src:"Lév.16:16",note:"Le Tabernacle en tant que lieu de rendez-vous entre Dieu et Moïse. מוֹעֵד = moment fixé, rendez-vous. Racine י.ע.ד = fixer un rendez-vous. L'expression souligne le caractère de rencontre voulue par Dieu."},
+  {mot:"חַטָּאת",translit:"Hattat",trad:"Offrande de faute",racine:"ח.ט.א",cat:"biblique",para:"aharei",src:"Lév.16:3",note:"Sacrifice expiatoire pour les fautes involontaires (שְׁגָגָה). Racine ח.ט.א = rater la cible, fauter. Distinct de l'אָשָׁם (offrande de culpabilité). La חַטָּאת purge l'impureté du lieu saint."},
+  {mot:"עֹלָה",translit:"'Ola",trad:"Offrande d'élévation / holocauste",racine:"ע.ל.ה",cat:"biblique",para:"aharei",src:"Lév.16:3",note:"Sacrifice entièrement consumé sur l'autel — rien n'est réservé aux prêtres ou à l'offrant. Racine ע.ל.ה = monter. L'offrande 'monte' entièrement vers Dieu. Exprime la dévotion totale."},
+  {mot:"אָשָׁם",translit:"Acham",trad:"Offrande de culpabilité",racine:"א.שׁ.מ",cat:"biblique",para:"aharei",src:"Lév.19:22",note:"Sacrifice pour des fautes spécifiques (détournement de bien consacré, relations interdites avec servante). Racine א.שׁ.מ = être coupable. Distinct de la חַטָּאת. Rachi : rachète même la faute intentionnelle."},
+  {mot:"טָהֳרָה",translit:"Tahara",trad:"Pureté rituelle",racine:"ט.ה.ר",cat:"biblique",para:"aharei",src:"Lév.16:30",note:"Contraire de טֻמְאָה. Racine ט.ה.ר = être pur, purifier. Le rituel de Yom Kippour conduit à la טָהֳרָה complète לִפְנֵי יְהֹוָה. La pureté n'est pas morale mais rituelle — état de relation avec le sacré."},
+  {mot:"כָּרֵת",translit:"Karét",trad:"Retranchement divin",racine:"כ.ר.ת",cat:"rabbinique",para:"aharei",src:"Lév.18:29",note:"Punition divine : mourir avant son heure et sans laisser de descendance. Racine כ.ר.ת = couper. 36 transgressions passibles de כָּרֵת selon le Talmud. Distinct de מִיתַת בֵּית דִּין (peine capitale humaine)."},
+  {mot:"שְׁגָגָה",translit:"Chégaga",trad:"Faute involontaire / inadvertance",racine:"שׁ.ג.ג",cat:"rabbinique",para:"aharei",src:"Lév.16:16",note:"Racine שׁ.ג.ג = errer, se tromper. Faute commise par erreur ou inadvertance, opposée à זָדוֹן (faute délibérée). Le commentaire loubavitch : même la שְׁגָגָה laisse une empreinte sur l'âme, d'où le besoin d'expiation."},
+  {mot:"זָדוֹן",translit:"Zadon",trad:"Faute délibérée / insolence",racine:"ז.ד.ה",cat:"rabbinique",para:"aharei",src:"commentaire Lév.16",note:"Racine ז.ד.ה = être arrogant, faire bouillir. Faute commise intentionnellement avec conscience de la transgression. Le bouc d'Azazel peut expier certains זְדוֹנוֹת si accompagné de repentir."},
+  {mot:"מֶרֶד",translit:"Méred",trad:"Rébellion / transgression délibérée",racine:"מ.ר.ד",cat:"biblique",para:"aharei",src:"Lév.16:16",note:"Terme fort : non seulement fauter mais se rebeller contre Dieu. Rachi sur 16:16 : וּמִפִּשְׁעֵיהֶם = les fautes intentionnelles, même celles commises avec arrogance. Le rituel expie aussi ces fautes graves."},
+  // ── TRANCHES 5-8 : A'HAREI MOT araméen ──
+  {mot:"סוֹאֲבַת",translit:"Soa'avat",trad:"Impuretés / souillures (araméen)",racine:"ס.א.ב",cat:"arameen",para:"aharei",src:"Onkelos 16:16",note:"Équivalent araméen de טֻמְאֹת (hébreu). Racine araméenne ס.א.ב = souiller, être impur. Distincte de la racine hébraïque ט.מ.א mais même champ sémantique. Illustre comment les deux langues ont des racines différentes pour des concepts identiques."},
+  {mot:"מַשְׁכַּן זִמְנָא",translit:"Machkan Zimna",trad:"Tente de la Rencontre (araméen)",racine:"שׁ.כ.נ / ז.מ.נ",cat:"arameen",para:"aharei",src:"Onkelos 16:16",note:"Traduction araméenne de אֹהֶל מוֹעֵד. מַשְׁכַּן = lieu d'habitation (araméen) = מִשְׁכָּן / אֹהֶל (hébreu). זִמְנָא = temps fixé (araméen) = מוֹעֵד (hébreu). Les deux composantes du nom sont traduites."},
+  {mot:"בָּתַר",translit:"Batar",trad:"Après (araméen)",racine:"ב.ת.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:1",note:"Préposition araméenne temporelle = אַחֲרֵי (hébreu). L'araméen בָּתַר est d'une racine différente. Ce mot a voyagé dans plusieurs langues : l'arabe بعد (ba'd) = après provient d'une racine apparentée."},
+  {mot:"קְטָרְתָּא",translit:"Ketarta",trad:"Encens (araméen)",racine:"ק.ט.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:13",note:"Forme araméenne de קְטֹרֶת avec l'article emphatique -א. La racine ק.ט.ר est identique en hébreu et araméen. Notez la vocalisation légèrement différente : קְטֹרֶת (hébreu) vs קְטָרְתָּא (araméen)."},
+  {mot:"גֻּמְרִין",translit:"Gumrin",trad:"Braises (araméen pluriel)",racine:"ג.מ.ר",cat:"arameen",para:"aharei",src:"Onkelos 16:12",note:"Équivalent araméen de גַּחֲלֵי-אֵשׁ (braises de feu, hébreu). Racine ג.מ.ר = achever, compléter. Les braises sont des charbons 'achevés' de brûler. Terme araméen sans équivalent hébraïque exact."},
+  // ── TRANCHES 5-8 : A'HAREI MOT rabbinique ──
+  {mot:"פִּקּוּחַ נֶפֶשׁ",translit:"Pikkouah néfech",trad:"Sauvetage d'une vie humaine",racine:"פ.ק.ח / נ.פ.שׁ",cat:"rabbinique",para:"aharei",src:"contexte Lév.18:5",note:"Principe halakhique cardinal dérivé de וָחַי בָּהֶם. Le sauvetage d'une vie humaine prime presque tous les commandements. Exceptions : les trois interdits cardinaux (idolâtrie, relations illicites, meurtre)."},
+  {mot:"יֵצֶר הָרָע",translit:"Yétser hara",trad:"Le mauvais penchant",racine:"י.צ.ר / ר.ע.ע",cat:"rabbinique",para:"aharei",src:"commentaire A'harei Mot",note:"Concept central de la psychologie rabbinique. Le commentaire loubavitch explique que Nadav et Avihou sont morts en voulant se soustraire à la matérialité. Le יֵצֶר הָרָע peut être sublimé par le service divin."},
+  {mot:"הַלְבָּנַת פָּנִים",translit:"Halbanat panim",trad:"Humiliation en public (blanchir le visage)",racine:"ל.ב.נ / פ.נ.ה",cat:"rabbinique",para:"kedochim",src:"Rachi 19:17",note:"Terme talmudique désignant l'humiliation publique. Litt. 'blanchir le visage' = faire pâlir quelqu'un de honte. Considéré comme équivalent à un meurtre dans certains textes rabbiniques."},
+  {mot:"לָשׁוֹן הָרָע",translit:"Lachon hara",trad:"Médisance / mauvaise langue",racine:"ל.שׁ.נ / ר.ע.ע",cat:"rabbinique",para:"kedochim",src:"Rachi 19:16",note:"Interdit de colporter des informations vraies mais nuisibles sur autrui. Distinct de la calomnie (מוֹצִיא שֵׁם רָע). Le Talmud dit que la médisance 'tue' trois personnes : celui qui parle, celui qui écoute, celui dont on parle."},
+  {mot:"אוֹנָאָה",translit:"Ona'a",trad:"Tromperie / exploitation",racine:"א.נ.ה",cat:"rabbinique",para:"kedochim",src:"Rachi 19:33",note:"Terme halakhique désignant la tromperie commerciale ou verbale. L'אוֹנָאַת מָמוֹן (tromperie financière) et l'אוֹנָאַת דְּבָרִים (blessure verbale) sont toutes deux interdites. La seconde est considérée plus grave."},
+  // ── TRANCHES 5-8 : KEDOCHIM biblique ──
+  {mot:"מַעֲשֵׂר",translit:"Ma'asér",trad:"Dîme",racine:"ע.שׂ.ר",cat:"biblique",para:"kedochim",src:"Lév.19:24 / 27:30",note:"Racine ע.שׂ.ר = dix. Le מַעֲשֵׂר est le dixième de la récolte donné aux Lévites. מַעֲשֵׂר שֵׁנִי (seconde dîme) consommé à Jérusalem. Les fruits de la 4e année sont traités comme le מַעֲשֵׂר שֵׁנִי."},
+  {mot:"עֲרָלָה",translit:"'Orla",trad:"Fruits interdits des 3 premières années",racine:"ע.ר.ל",cat:"biblique",para:"kedochim",src:"Lév.19:23",note:"Les fruits d'un arbre planté sont interdits durant ses trois premières années. Même racine qu'עָרְלָה (prépuce). Rachi : les fruits sont 'bouchés' comme un prépuce. Le commentaire loubavitch : lien avec la faute d'Adam et l'arbre interdit."},
+  {mot:"נְבֵלָה",translit:"Nevéla",trad:"Charogne / animal mort sans abattage rituel",racine:"נ.ב.ל",cat:"biblique",para:"aharei",src:"Lév.17:15",note:"Animal mort autrement que par l'abattage rituel (שְׁחִיטָה). Sa consommation est interdite. Racine נ.ב.ל = se flétrir, tomber. La charogne d'oiseau pur transmet une impureté particulière par déglutition."},
+  {mot:"טְרֵפָה",translit:"Trefa",trad:"Animal abattu rituellement mais atteint d'un défaut mortel",racine:"ט.ר.פ",cat:"biblique",para:"aharei",src:"Lév.17:15",note:"Animal ayant un défaut anatomique le condamnant à mort dans les 12 mois. Racine ט.ר.פ = déchirer. Origine : animal déchiré par un prédateur. Aujourd'hui terme courant pour tout aliment non casher."},
+  {mot:"שְׁחִיטָה",translit:"Chéhita",trad:"Abattage rituel",racine:"שׁ.ח.ט",cat:"rabbinique",para:"aharei",src:"contexte Lév.17:3",note:"L'abattage rituel selon les règles halakhiques : couteau parfaitement affûté, coupe rapide et continue de la trachée et de l'œsophage. Non mentionné explicitement dans la Torah — loi orale transmise à Moïse au Sinaï."},
+  {mot:"כַּשְׁרוּת",translit:"Cacheroute",trad:"Conformité aux lois alimentaires",racine:"כ.שׁ.ר",cat:"rabbinique",para:"aharei",src:"contexte Lév.17-18",note:"Système rabbinique des lois alimentaires basé sur Lév.11, 17 et Deut.14. Racine כ.שׁ.ר = être apte, convenable. Le mot כָּשֵׁר = apte, permis. Système qui structure la vie quotidienne juive autour de la conscience divine."},
+  // ── TRANCHES 5-8 : KEDOCHIM araméen ──
+  {mot:"תּוֹעֶבְתָּא",translit:"To'evta",trad:"Abomination (araméen)",racine:"ת.ע.ב",cat:"arameen",para:"kedochim",src:"Onkelos 18:22",note:"Forme araméenne de תּוֹעֵבָה (hébreu). Le -א final est l'article emphatique araméen. La racine ת.ע.ב est identique dans les deux langues, illustrant leur parenté sémitique étroite."},
+  {mot:"אַרְעָא",translit:"Ar'a",trad:"La terre (araméen)",racine:"א.ר.ע",cat:"arameen",para:"aharei",src:"Onkelos 18:25",note:"Équivalent araméen de הָאָרֶץ (hébreu). -א finale = article emphatique. La racine araméenne א.ר.ע correspond à la racine hébraïque א.ר.צ. Un changement phonétique régulier : צ hébraïque → ע araméenne (ex : אֶרֶץ → אַרְעָא)."},
+  {mot:"יַצִּיבָא",translit:"Yatsiva",trad:"Israélite de naissance / autochtone (araméen)",racine:"י.צ.ב",cat:"arameen",para:"kedochim",src:"Onkelos 19:34",note:"Équivalent araméen de הָאֶזְרָח (hébreu = natif, citoyen de souche). Racine י.צ.ב = être stable, établi. Terme juridique distinguant le Juif de naissance du גִּיּוֹרַיָּא (converti, araméen)."},
+  {mot:"גִּיּוֹרַיָּא",translit:"Giyyoraya",trad:"Les convertis (araméen pluriel)",racine:"ג.ו.ר",cat:"arameen",para:"kedochim",src:"Onkelos 19:34",note:"Forme araméenne plurielle emphatique de גֵּר (converti). Racine ג.ו.ר = séjourner. Le -יָּא final est le pluriel emphatique araméen. L'Onkelos utilise ce terme systématiquement pour traduire הַגֵּר (hébreu)."},
+  {mot:"אֲרֵי",translit:"Aré",trad:"Car / parce que (araméen)",racine:"–",cat:"arameen",para:"kedochim",src:"Onkelos 19:2",note:"Conjonction causale araméenne = כִּי (hébreu). Extrêmement fréquente dans l'Onkelos. D'autres conjonctions araméennes : דְּ (qui, que), וּ (et), אוֹ (ou). L'araméen utilise moins de conjonctions différentes que l'hébreu biblique."},
+  {mot:"מֵימְרִי",translit:"Meimari",trad:"Ma parole / Mon décret (araméen)",racine:"מ.ל.ל / א.מ.ר",cat:"arameen",para:"aharei",src:"Onkelos 18:30",note:"Terme araméen théologique central : la מֵימְרָא = la Parole de Dieu. L'Onkelos l'utilise pour éviter les anthropomorphismes divins. Concept proche du Logos grec. Très fréquent dans les targumim comme intermédiaire entre Dieu et le monde."},
+  // ── TRANCHES 5-8 : KEDOCHIM rabbinique ──
+  {mot:"הֶקֵּשׁ",translit:"Hékech",trad:"Analogie textuelle (méthode herméneutique)",racine:"נ.ק.שׁ",cat:"rabbinique",para:"kedochim",src:"Rachi 20:10",note:"L'une des 13 règles d'interprétation de Rabbi Ichmaël. Le הֶקֵּשׁ consiste à déduire une loi d'une autre par analogie de contexte. Rachi l'utilise fréquemment pour justifier l'extension d'un commandement."},
+  {mot:"גְּזֵרָה שָׁוָה",translit:"Guézéra chava",trad:"Analogie verbale (règle herméneutique)",racine:"ג.ז.ר / שׁ.ו.ה",cat:"rabbinique",para:"kedochim",src:"Rachi 19:10 / 20:20",note:"Règle herméneutique : deux textes contenant le même mot partagent la même loi. Racine ג.ז.ר = couper, décider + שׁ.ו.ה = être égal. Rachi l'utilise pour Lév.20:20 (עֲרִירִים) en renvoyant à un passage de Yévamot."},
+  {mot:"קַל וָחֹמֶר",translit:"Kal va-hhomer",trad:"Argument a fortiori (du mineur au majeur)",racine:"ק.ל.ל / ח.מ.ר",cat:"rabbinique",para:"kedochim",src:"Rachi 19:10 / 20:15",note:"Première des 13 règles de Rabbi Ichmaël : si une règle s'applique au cas mineur (קַל), elle s'applique a fortiori au cas majeur (חֹמֶר). Rachi l'utilise pour Lév.20:15 : si l'animal innocent est tué, combien plus le fautif."},
+  {mot:"תּוֹרַת כֹּהֲנִים",translit:"Torat Kohanim",trad:"Sifra (commentaire talmudique sur le Lévitique)",racine:"י.ר.ה / כ.ה.נ",cat:"rabbinique",para:"kedochim",src:"Rachi 19:2",note:"Nom de la compilatin halakhique sur le Lévitique (aussi appelée Sifra). Rachi y renvoie fréquemment pour les lois de Kedochim. תּוֹרַת = instruction de. Ce texte conserve les enseignements de l'école de Rabbi Akiva."},
+  {mot:"מִדְרָשׁ",translit:"Midrach",trad:"Interprétation / enquête textuelle",racine:"ד.ר.שׁ",cat:"rabbinique",para:"kedochim",src:"méthode de Rachi",note:"Racine ד.ר.שׁ = chercher, interpréter. Deux types : מִדְרָשׁ הֲלָכָה (juridique) et מִדְרָשׁ אַגָּדָה (narratif). Rachi distingue souvent פְּשׁוּטוֹ שֶׁל מִקְרָא (sens littéral) du מִדְרָשׁ (sens homilétique)."},
+  {mot:"פְּשׁוּטוֹ שֶׁל מִקְרָא",translit:"Péchouto chel mikra",trad:"Le sens littéral du verset",racine:"פ.שׁ.ט / ק.ר.א",cat:"rabbinique",para:"kedochim",src:"méthode de Rachi",note:"Expression caractéristique de Rachi : je viens expliquer le פְּשׁוּטוֹ שֶׁל מִקְרָא (sens premier du texte). Rachi choisit souvent le sens le plus simple même quand une interprétation aggadique existe. Méthode pédagogique fondamentale."},
+  {mot:"אִם כֵּן לָמָּה נֶאֱמַר",translit:"Im ken lama né'emar",trad:"Si c'est ainsi, pourquoi est-ce dit ?",racine:"–",cat:"rabbinique",para:"aharei",src:"formule de Rachi",note:"Formule rhétorique de Rachi après une question : 'si ce principe est déjà connu, pourquoi le verset le répète-t-il ?' Chaque répétition dans la Torah vient enseigner quelque chose de nouveau selon le principe d'interprétation rabbinique."},
+  {mot:"לִמֵּד עַל",translit:"Limmed 'al",trad:"Il enseigne / il instruit à propos de",racine:"ל.מ.ד",cat:"rabbinique",para:"aharei",src:"formule de Rachi",note:"Formule de Rachi introduisant une déduction : 'le verset enseigne que...' Racine ל.מ.ד = apprendre, enseigner. Cette formule signale que le commentateur tire une conclusion halakhique ou aggadique du verset."},
+];
+
+// ── DONNÉES CLASSEMENT (24 phrases) ──────────────────────────
+const CL_DATA = [
+  // A'HAREI MOT
+  {id:"a1",texte:"וַיְדַבֵּר יְהֹוָה אֶל-מֹשֶׁה",type:"biblique",trad:"L'Éternel parla à Moïse",para:"aharei"},
+  {id:"a2",texte:"בְּקָרְבָתָם לִפְנֵי יְהֹוָה וַיָּמֻתוּ",type:"biblique",trad:"En s'approchant devant l'Éternel ils moururent",para:"aharei"},
+  {id:"a3",texte:"כִּי בֶּעָנָן אֵרָאֶה עַל-הַכַּפֹּרֶת",type:"biblique",trad:"Car Je Me manifeste dans un nuage sur le couvercle",para:"aharei"},
+  {id:"a4",texte:"שַׁבַּת שַׁבָּתוֹן הִיא לָכֶם",type:"biblique",trad:"C'est un Chabbat de repos absolu pour vous",para:"aharei"},
+  {id:"a5",texte:"וְלֹא תָקִיא הָאָרֶץ אֶתְכֶם",type:"biblique",trad:"Et la terre ne vous vomira pas",para:"aharei"},
+  {id:"a6",texte:"וּמַלֵּיל יְיָ עִם מֹשֶׁה לְמֵימָר",type:"arameen",trad:"Et l'Éternel parla avec Moïse en disant",para:"aharei"},
+  {id:"a7",texte:"לָא יְהֵי עָלֵל בְּכָל עִדָּן לְקֻדְשָׁא",type:"arameen",trad:"Il ne doit pas entrer à tout moment dans le sanctuaire",para:"aharei"},
+  {id:"a8",texte:"וִיכַפַּר עֲלוֹהִי וְעַל אֱנַשׁ בֵּיתֵהּ",type:"arameen",trad:"Il expiera pour lui et pour les gens de sa maison",para:"aharei"},
+  {id:"a9",texte:"מַה תַּלְמוּד לוֹמַר",type:"rabbinique",trad:"Qu'est-ce que l'Écriture vient nous enseigner ?",para:"aharei"},
+  {id:"a10",texte:"שֶׁלֹּא יָמוּת כְּדֶרֶךְ שֶׁמֵּתוּ בָנָיו",type:"rabbinique",trad:"Afin qu'il ne meure pas comme sont morts ses fils",para:"aharei"},
+  {id:"a11",texte:"אֵין קַטֵּגוֹר נַעֲשֶׂה סַנֵּגוֹר",type:"rabbinique",trad:"Un accusateur ne peut devenir défenseur",para:"aharei"},
+  {id:"a12",texte:"כְּדֶרֶךְ שֶׁמֵּתוּ בָנָיו",type:"rabbinique",trad:"Comme sont morts ses fils",para:"aharei"},
+  // KEDOCHIM
+  {id:"k1",texte:"קְדֹשִׁים תִּהְיוּ כִּי קָדוֹשׁ אֲנִי יְהֹוָה",type:"biblique",trad:"Vous serez saints car Je suis saint",para:"kedochim"},
+  {id:"k2",texte:"אִישׁ אִמּוֹ וְאָבִיו תִּירָאוּ",type:"biblique",trad:"Chacun craindra sa mère et son père",para:"kedochim"},
+  {id:"k3",texte:"לֹא תִגְנֹבוּ וְלֹא תְכַחֲשׁוּ",type:"biblique",trad:"Vous ne volerez pas et ne nierez pas faussement",para:"kedochim"},
+  {id:"k4",texte:"וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ אֲנִי יְהֹוָה",type:"biblique",trad:"Tu aimeras ton prochain comme toi-même",para:"kedochim"},
+  {id:"k5",texte:"קַדִּישִׁין תְּהוֹן אֲרֵי קַדִּישׁ אֲנָא יְיָ",type:"arameen",trad:"Vous serez saints car saint Je suis l'Éternel",para:"kedochim"},
+  {id:"k6",texte:"גְּבַר מִן אִמֵּהּ וּמִן אֲבוּהִי תְּהוֹן דָּחֲלִין",type:"arameen",trad:"Chacun de sa mère et de son père ils craindront",para:"kedochim"},
+  {id:"k7",texte:"לָא תִגְנְבוּן וְלָא תְכַדְּבוּן",type:"arameen",trad:"Vous ne volerez pas et ne mentirez pas",para:"kedochim"},
+  {id:"k8",texte:"דַּבֵּר אֶל כָּל עֲדַת בְּנֵי יִשְׂרָאֵל",type:"biblique",trad:"Parle à toute la communauté des enfants d'Israël",para:"kedochim"},
+  {id:"k9",texte:"הֱוֵי פָּרוּשׁ מִן הָעֲרָיוֹת וּמִן הָעֲבֵרָה",type:"rabbinique",trad:"Sois séparé des relations interdites et de la transgression",para:"kedochim"},
+  {id:"k10",texte:"כָּאן הִקְדִּים אֵם לְאָב",type:"rabbinique",trad:"Ici l'Écriture a placé la mère avant le père",para:"kedochim"},
+  {id:"k11",texte:"אֵלּוּ דִּבְרִים הָאֲמוּרִים בַּתּוֹרָה בְּמִשְׁפָּט",type:"rabbinique",trad:"Ce sont des paroles énoncées dans la Torah selon la raison",para:"kedochim"},
+  {id:"k12",texte:"זֶה כְּלָל גָּדוֹל בַּתּוֹרָה",type:"rabbinique",trad:"C'est un grand principe dans la Torah",para:"kedochim"},
+  // ── TRANCHE 2 : nouvelles phrases ──
+  {id:"a13",texte:"כִּי בְכָל-אֵלֶּה נִטְמְאוּ הַגּוֹיִם",type:"biblique",trad:"Car tous ces actes ont rendu impurs les peuples",para:"aharei"},
+  {id:"a14",texte:"וְשָׁמַרְתֶּם אֶת-מִשְׁמַרְתִּי",type:"biblique",trad:"Et vous garderez Ma garde",para:"aharei"},
+  {id:"a15",texte:"אֲנִי יְהֹוָה אֱלֹהֵיכֶם",type:"biblique",trad:"Je suis l'Éternel votre Dieu",para:"aharei"},
+  {id:"a16",texte:"וְיִסַּב יָת תְּרֵין צְפִירִין",type:"arameen",trad:"Et il prendra les deux boucs",para:"aharei"},
+  {id:"a17",texte:"וְיִתֵּן אַהֲרֹן עַל תְּרֵין צְפִירִין עַדְבִין",type:"arameen",trad:"Et Aharon placera sur les deux boucs des sorts",para:"aharei"},
+  {id:"a18",texte:"לְשַׁלָּחָא יָתֵהּ לַעֲזָאזֵל לְמַדְבְּרָא",type:"arameen",trad:"Pour l'envoyer à Azazel dans le désert",para:"aharei"},
+  {id:"a19",texte:"כִּי תָמִיד אֲנִי נִרְאֶה שָׁם",type:"rabbinique",trad:"Car Je Me manifeste toujours là avec Ma colonne de nuage",para:"aharei"},
+  {id:"a20",texte:"הָאָב וְהָאֵם קָרְבָּנוֹ מִשֶּׁלּוֹ הוּא בָּא",type:"rabbinique",trad:"Son taureau vient de ses propres moyens et non du public",para:"aharei"},
+  {id:"k13",texte:"וְכִי-יָגוּר אִתְּךָ גֵּר בְּאַרְצְכֶם",type:"biblique",trad:"Et si un converti séjourne avec toi dans votre pays",para:"kedochim"},
+  {id:"k14",texte:"כְּאֶזְרָח מִכֶּם יִהְיֶה לָכֶם הַגֵּר",type:"biblique",trad:"Le converti sera pour vous comme un compatriote",para:"kedochim"},
+  {id:"k15",texte:"מִפְּנֵי שֵׂיבָה תָּקוּם",type:"biblique",trad:"Devant une personne âgée tu te lèveras",para:"kedochim"},
+  {id:"k16",texte:"וְתִיבוּן יָת נַפְשָׁתְכוֹן לְמֵיכַל דְּמָא",type:"arameen",trad:"Et vous n'abominerez pas vos âmes en mangeant du sang",para:"kedochim"},
+  {id:"k17",texte:"וְאַתּוּן תִּירְתוּן יָת אַרְעֲהוֹן",type:"arameen",trad:"Et vous hériterez leur terre",para:"kedochim"},
+  {id:"k18",texte:"אֲנָא יְיָ מְקַדִּשְׁכוֹן",type:"arameen",trad:"Moi l'Éternel je vous sanctifie",para:"kedochim"},
+  {id:"k19",texte:"זֶה שֶׁקָּנָה חָכְמָה",type:"rabbinique",trad:"Celui qui a acquis la sagesse",para:"kedochim"},
+  {id:"k20",texte:"נֶאֱמָן לְשַׁלֵּם שָׂכָר וְנֶאֱמָן לִפָּרַע",type:"rabbinique",trad:"Fidèle pour accorder la récompense et fidèle pour punir",para:"kedochim"},
+  // ── TRANCHE 3 ──
+  {id:"a21",texte:"בְּזֹאת יָבֹא אַהֲרֹן אֶל-הַקֹּדֶשׁ",type:"biblique",trad:"C'est ainsi qu'Aharon entrera dans le sanctuaire",para:"aharei"},
+  {id:"a22",texte:"וְלָקַח מִלֹּא-הַמַּחְתָּה גַּחֲלֵי-אֵשׁ",type:"biblique",trad:"Il prendra une pelle pleine de braises de feu",para:"aharei"},
+  {id:"a23",texte:"וְכִסָּה עֲנַן הַקְּטֹרֶת אֶת-הַכַּפֹּרֶת",type:"biblique",trad:"Le nuage d'encens couvrira le couvercle de l'Arche",para:"aharei"},
+  {id:"a24",texte:"וְיִסַּב מְלֵי מַחְתִּיתָא גֻּמְרִין דְּאֶשָּׁא",type:"arameen",trad:"Il prendra une pelle pleine de braises de feu (araméen)",para:"aharei"},
+  {id:"a25",texte:"וִיחַפֵּי עֲנַן קְטָרְתָּא יָת כַּפֻּרְתָּא",type:"arameen",trad:"Le nuage d'encens couvrira le couvercle (araméen)",para:"aharei"},
+  {id:"a26",texte:"הָאָמוּר לְמַעְלָה וְלִמְּדְךָ כָּאן",type:"rabbinique",trad:"Mentionné plus haut — voici ce que le texte enseigne ici",para:"aharei"},
+  {id:"a27",texte:"כְּתַרְגּוּמוֹ יַנִּיחַ בְּרֹאשׁוֹ",type:"rabbinique",trad:"Selon sa traduction araméenne : il posera sur sa tête",para:"aharei"},
+  {id:"k21",texte:"לֹא-תָלִין פְּעֻלַּת שָׂכִיר אִתְּךָ עַד-בֹּקֶר",type:"biblique",trad:"Le salaire du journalier ne restera pas avec toi jusqu'au matin",para:"kedochim"},
+  {id:"k22",texte:"בְּצֶדֶק תִּשְׁפֹּט עֲמִיתֶךָ",type:"biblique",trad:"Avec intégrité tu jugeras ton prochain",para:"kedochim"},
+  {id:"k23",texte:"וְיָרֵאתָ מֵּאֱלֹהֶיךָ אֲנִי יְהֹוָה",type:"biblique",trad:"Tu craindras ton Dieu — Je suis l'Éternel",para:"kedochim"},
+  {id:"k24",texte:"לָא תֵיכְלוּן עַל דְּמָא",type:"arameen",trad:"Vous ne mangerez pas sur le sang (araméen)",para:"kedochim"},
+  {id:"k25",texte:"לָא תְנַחֲשׁוּן וְלָא תְעוֹנוּן",type:"arameen",trad:"Vous ne pratiquerez pas la divination ni les présages",para:"kedochim"},
+  {id:"k26",texte:"מִן קְדָם דִּסְבַר בְּאוֹרַיְתָא תְּקוּם",type:"arameen",trad:"Devant celui qui étudie la Torah tu te lèveras",para:"kedochim"},
+  {id:"k27",texte:"אֵין לִי אֶלָּא צַיִד אַוָּזִין וְתַרְנְגוֹלִין מִנַּיִן",type:"rabbinique",trad:"Je n'ai que la chasse — d'où inclure oies et poules ?",para:"kedochim"},
+  {id:"k28",texte:"לְהַזְהִיר גְּדוֹלִים עַל הַקְּטַנִּים",type:"rabbinique",trad:"Pour avertir les adultes au sujet des mineurs",para:"kedochim"},
+  // ── TRANCHE 4 ──
+  {id:"a28",texte:"כִּתֹנֶת-בַּד קֹדֶשׁ יִלְבָּשׁ",type:"biblique",trad:"Il portera une tunique de lin saint",para:"aharei"},
+  {id:"a29",texte:"בִּגְדֵי-קֹדֶשׁ הֵם וְרָחַץ בַּמַּיִם אֶת-בְּשָׂרוֹ",type:"biblique",trad:"Ce sont des vêtements saints — il s'immergera dans l'eau",para:"aharei"},
+  {id:"a30",texte:"וְכִפֶּר עַל-הַקֹּדֶשׁ מִטֻּמְאֹת בְּנֵי יִשְׂרָאֵל",type:"biblique",trad:"Il expiera pour le sanctuaire des impuretés des enfants d'Israël",para:"aharei"},
+  {id:"a31",texte:"וּבְדָא יְהֵי עָלֵל אַהֲרֹן לְקֻדְשָׁא",type:"arameen",trad:"C'est ainsi qu'Aharon entrera dans le sanctuaire (araméen)",para:"aharei"},
+  {id:"a32",texte:"וִיכַפַּר עַל קֻדְשָׁא וְעַל מַשְׁכַּן זִמְנָא",type:"arameen",trad:"Il expiera pour le sanctuaire et pour la Tente de la Rencontre",para:"aharei"},
+  {id:"a33",texte:"וְיִשְׁתֵּיצֵי אֱנָשָׁא הַהוּא מִגּוֹ עַמֵּהּ",type:"arameen",trad:"Cet homme sera retranché du milieu de son peuple (araméen)",para:"aharei"},
+  {id:"a34",texte:"כִּי תָמִיד אֲנִי נִרְאֶה שָׁם עִם עַמּוּד עֲנָנִי",type:"rabbinique",trad:"Car Je Me manifeste toujours là avec Ma colonne de nuage",para:"aharei"},
+  {id:"a35",texte:"מִתְוַדֶּה עָלָיו עֲוֹנוֹתָיו וַעֲוֹנוֹת בֵּיתוֹ",type:"rabbinique",trad:"Il confessera sur lui ses fautes et les fautes de sa maison",para:"aharei"},
+  {id:"k29",texte:"וְכִי-יָגוּר אִתְּךָ גֵּר בְּאַרְצְכֶם לֹא תוֹנוּ אֹתוֹ",type:"biblique",trad:"Si un converti séjourne avec toi dans votre pays vous ne l'opprimerez pas",para:"kedochim"},
+  {id:"k30",texte:"וְאָהַבְתָּ לוֹ כָּמוֹךָ כִּי-גֵרִים הֱיִיתֶם בְּאֶרֶץ מִצְרָיִם",type:"biblique",trad:"Tu l'aimeras comme toi-même car vous étiez étrangers en Égypte",para:"kedochim"},
+  {id:"k31",texte:"לֹא תֹאכְלוּ עַל-הַדָּם לֹא תְנַחֲשׁוּ וְלֹא תְעוֹנֵנוּ",type:"biblique",trad:"Ne mangez pas sur le sang, ne pratiquez pas la divination ni les présages",para:"kedochim"},
+  {id:"k32",texte:"לָא תִקּוֹם וְלָא תִטַּר דְּבָבוּ לִבְנֵי עַמָּךְ",type:"arameen",trad:"Tu ne te vengeras pas et ne garderas pas rancune envers ton peuple (araméen)",para:"kedochim"},
+  {id:"k33",texte:"וּתְרַחֵם לְחַבְרָךְ כְּוָתָךְ אֲנָא יְיָ",type:"arameen",trad:"Et tu aimeras ton prochain comme toi-même — Moi l'Éternel (araméen)",para:"kedochim"},
+  {id:"k34",texte:"אוֹ כָחֵשׁ בָּהּ מְשַׁלֵּם קֶרֶן וָחֹמֶשׁ",type:"rabbinique",trad:"Ou qui a nié — il rembourse le capital plus un cinquième",para:"kedochim"},
+  {id:"k35",texte:"דָּבָר הַלָּמֵד מֵעִנְיָנוֹ",type:"rabbinique",trad:"Une chose qui s'apprend de son contexte",para:"kedochim"},
+  {id:"k36",texte:"לֹא יֵשֵׁב בִּמְקוֹמוֹ וְלֹא יְדַבֵּר בִּמְקוֹמוֹ",type:"rabbinique",trad:"Il ne s'assoira pas à sa place et ne parlera pas à sa place",para:"kedochim"},
+  // ── TRANCHES 5-8 : A'HAREI MOT ──
+  {id:"a36",texte:"וְחָשַׁב כֹּהֵן אֶת-כֶּסֶף מִכְרוֹ",type:"biblique",trad:"Le prêtre calculera le prix de sa vente",para:"aharei"},
+  {id:"a37",texte:"בְּיוֹם זִבְחֲכֶם יֵאָכֵל וּמִמָּחֳרָת",type:"biblique",trad:"Le jour de votre sacrifice il sera mangé et le lendemain",para:"kedochim"},
+  {id:"a38",texte:"אֲנִי יְהֹוָה אֱלֹהֵיכֶם אֲשֶׁר הוֹצֵאתִי",type:"biblique",trad:"Je suis l'Éternel votre Dieu qui vous ai fait sortir",para:"aharei"},
+  {id:"a39",texte:"וְנִשְׁמַר הַנֶּפֶשׁ מִן-הַדָּם",type:"biblique",trad:"Et l'âme se gardera du sang",para:"aharei"},
+  {id:"a40",texte:"וִיכַסִּנֵּהּ בְּעַפְרָא",type:"arameen",trad:"Et il le recouvrira de terre (araméen)",para:"aharei"},
+  {id:"a41",texte:"אֲרֵי נְפַשׁ כָּל בִּסְרָא דְּמֵהּ בְּנַפְשֵׁהּ הוּא",type:"arameen",trad:"Car l'âme de toute chair son sang est son âme (araméen)",para:"aharei"},
+  {id:"a42",texte:"לָא תְהָכוּן בְּנִימוֹסֵי עַמְמַיָּא",type:"arameen",trad:"Vous ne marcherez pas dans les coutumes des peuples (araméen)",para:"aharei"},
+  {id:"a43",texte:"כָּל הַפָּרָשָׁה כֻּלָּהּ אֲמוּרָה עַל הַסֵּדֶר",type:"rabbinique",trad:"Toute la paracha est dite dans l'ordre",para:"aharei"},
+  {id:"a44",texte:"טְעוּנִין גְּנִיזָה וְלֹא יִשְׁתַּמֵּשׁ בָּהֶם לְיוֹם כִּפּוּרִים אַחֵר",type:"rabbinique",trad:"Ils nécessitent une mise en réserve et on ne les utilisera pas pour un autre Yom Kippour",para:"aharei"},
+  {id:"k37",texte:"לֹא תַעֲשׂ֥וּ אָ֖וֶל בַּמִּשְׁפָּ֑ט לֹא-תִשָּׂ֤א פְנֵי-דָל֙",type:"biblique",trad:"Ne commettez pas d'iniquité dans le jugement — ne soyez pas partial envers le pauvre",para:"kedochim"},
+  {id:"k38",texte:"בְּצֶ֥דֶק תִּשְׁפֹּ֖ט עֲמִיתֶֽךָ",type:"biblique",trad:"Avec intégrité tu jugeras ton prochain",para:"kedochim"},
+  {id:"k39",texte:"וְהָֽאֶזְרָ֔ח וְהַגֵּ֖ר הַגָּ֣ר בְּתֽוֹכְכֶֽם",type:"biblique",trad:"Le natif et le converti qui séjourne parmi vous",para:"kedochim"},
+  {id:"k40",texte:"לָא תְנַחֲשׁוּן וְלָא תְעוֹנוּן",type:"arameen",trad:"Vous ne pratiquerez pas la divination ni les présages",para:"kedochim"},
+  {id:"k41",texte:"לָא תַקִּיפוּן פָּאתָא דְרֵישְׁכוֹן",type:"arameen",trad:"Vous ne couperez pas en rond les tempes de vos têtes",para:"kedochim"},
+  {id:"k42",texte:"וְלָא תְחַבְּלוּן יָת פָּאתָא דְדִקְנָךְ",type:"arameen",trad:"Et tu ne détruiras pas les bords de ta barbe",para:"kedochim"},
+  {id:"k43",texte:"שֶׁאֵין לְךָ מִשְׁפָּחָה שֶׁיֵּשׁ בָּהּ מוֹכֵס",type:"rabbinique",trad:"Il n'y a pas de famille qui compte un percepteur sans que tous en soient",para:"kedochim"},
+  {id:"k44",texte:"אֲנִי הוּא שֶׁאָמַרְתִּי בְּסִינַי אָנֹכִי יְהֹוָה אֱלֹהֶיךָ",type:"rabbinique",trad:"Je suis Celui qui a dit au Sinaï : Je suis l'Éternel ton Dieu",para:"kedochim"},
+  {id:"k45",texte:"דְּעוּ מִי גּוֹזֵר עֲלֵיכֶם דַּי ָּן לְהִפָּרַע",type:"rabbinique",trad:"Sachez Qui décrète contre vous — juge pour punir",para:"kedochim"},
+  {id:"k46",texte:"כָּאן הִקְדִּים עֲשִׂיָּה לִשְׁמִירָה וְכָאן שְׁמִירָה לַעֲשִׂיָּה",type:"rabbinique",trad:"Ici l'accomplissement précède la garde et là la garde précède l'accomplissement",para:"kedochim"},
+];
+
+// ── DONNÉES RECONSTITUER (16 phrases) ────────────────────────
+const RC_DATA = [
+  {id:1,mots:["וַיְדַבֵּר","יְהֹוָה","אֶל-מֹשֶׁה","אַחֲרֵי","מוֹת","שְׁנֵי","בְּנֵי","אַהֲרֹן"],trad:"L'Éternel parla à Moïse après la mort des deux fils d'Aharon",cat:"biblique",src:"Lév.16:1",note:"Verset d'ouverture. Le mot אַחֲרֵי (après) donne son nom à toute la paracha.",para:"aharei"},
+  {id:2,mots:["וְאַל-יָבֹא","בְכָל-עֵת","אֶל-הַקֹּדֶשׁ","מִבֵּית","לַפָּרֹכֶת"],trad:"Il ne viendra pas à tout moment dans la partie sainte, derrière le rideau",cat:"biblique",src:"Lév.16:2",note:"Interdit au Grand Prêtre d'entrer dans le Saint des Saints à tout moment — uniquement à Yom Kippour.",para:"aharei"},
+  {id:3,mots:["בְּזֹאת","יָבֹא","אַהֲרֹן","אֶל-הַקֹּדֶשׁ","בְּפַר","בֶּן-בָּקָר","לְחַטָּאת","וְאַיִל","לְעֹלָה"],trad:"C'est ainsi qu'Aharon entrera dans le sanctuaire : avec un taureau en offrande de faute et un bélier en offrande d'élévation",cat:"biblique",src:"Lév.16:3",note:"בְּזֹאת = 'par ceci' — valeur numérique 410 selon Rachi = allusion au Premier Temple.",para:"aharei"},
+  {id:4,mots:["לָא","יְהֵי","עָלֵל","בְּכָל","עִדָּן","לְקֻדְשָׁא"],trad:"Il ne doit pas entrer à tout moment dans le sanctuaire",cat:"arameen",src:"Onkelos 16:2",note:"Version araméenne : עִדָּן (temps) = hébreu עֵת. L'article emphatique araméen -א à la fin de קֻדְשָׁא.",para:"aharei"},
+  {id:5,mots:["וְנָתַן","אַהֲרֹן","עַל-שְׁנֵי","הַשְּׂעִירִם","גּוֹרָלוֹת","גּוֹרָל","אֶחָד","לַיהֹוָה","וְגוֹרָל","אֶחָד","לַעֲזָאזֵל"],trad:"Aharon placera sur les deux boucs des plaquettes de sort : une pour l'Éternel et une pour Azazel",cat:"biblique",src:"Lév.16:8",note:"Le tirage au sort (גּוֹרָל) exprime la soumission de l'intellect à la Providence divine selon le commentaire loubavitch.",para:"aharei"},
+  {id:6,mots:["שַׁבַּת","שַׁבָּתוֹן","הִיא","לָכֶם","וְעִנִּיתֶם","אֶת-נַפְשֹׁתֵיכֶם","חֻקַּת","עוֹלָם"],trad:"C'est un Chabbat de repos absolu pour vous et vous vous mortifierez — loi éternelle",cat:"biblique",src:"Lév.16:31",note:"Le doublement שַׁבַּת שַׁבָּתוֹן indique l'intensité maximale du repos. Les cinq mortifications de Yom Kippour découlent de וְעִנִּיתֶם.",para:"aharei"},
+  {id:7,mots:["מַה","תַּלְמוּד","לוֹמַר","שֶׁלֹּא","יָמוּת","כְּדֶרֶךְ","שֶׁמֵּתוּ","בָנָיו"],trad:"Qu'est-ce que l'Écriture enseigne ? Qu'il ne meure pas comme ses fils",cat:"rabbinique",src:"Rachi 16:2",note:"Formule rhétorique de Rachi : מַה תַּלְמוּד לוֹמַר = questionnement sur la nécessité d'un verset.",para:"aharei"},
+  {id:8,mots:["כִּי","נֶפֶשׁ","הַבָּשָׂר","בַּדָּם","הִיא","וַאֲנִי","נְתַתִּיו","לָכֶם","עַל-הַמִּזְבֵּחַ"],trad:"Car l'âme de la chair est dans le sang, et Je vous l'ai donné sur l'autel",cat:"biblique",src:"Lév.17:11",note:"Fondement de l'interdiction de consommer le sang. La vie (נֶפֶשׁ) réside dans le sang.",para:"aharei"},
+  // KEDOCHIM
+  {id:9,mots:["קְדֹשִׁים","תִּהְיוּ","כִּי","קָדוֹשׁ","אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם"],trad:"Vous serez saints car Moi l'Éternel votre Dieu Je suis saint",cat:"biblique",src:"Lév.19:2",note:"Verset-titre de Kedochim enseigné en assemblée générale. Base de la sainteté humaine fondée sur la sainteté divine.",para:"kedochim"},
+  {id:10,mots:["אִישׁ","אִמּוֹ","וְאָבִיו","תִּירָאוּ","וְאֶת-שַׁבְּתֹתַי","תִּשְׁמֹרוּ"],trad:"Chacun craindra sa mère et son père, et vous observerez Mes Chabbat",cat:"biblique",src:"Lév.19:3",note:"Rachi : la mère est citée avant le père pour l'honneur, l'inverse pour la crainte. Les deux commandements sont juxtaposés intentionnellement.",para:"kedochim"},
+  {id:11,mots:["לֹא","תִגְנֹבוּ","וְלֹא","תְכַחֲשׁוּ","וְלֹא","תְשַׁקְּרוּ","אִישׁ","בַּעֲמִיתוֹ"],trad:"Vous ne volerez pas, ne nierez pas faussement et ne mentirez pas l'un envers l'autre",cat:"biblique",src:"Lév.19:11",note:"Rachi : ces trois fautes sont enchaînées — qui vole finit par nier, puis mentir, puis jurer faussement.",para:"kedochim"},
+  {id:12,mots:["לֹא","תֵלֵךְ","רָכִיל","בְּעַמֶּיךָ","לֹא","תַעֲמֹד","עַל-דַּם","רֵעֶךָ"],trad:"Tu ne colporteras pas parmi ton peuple, tu ne te tiendras pas passif face au sang de ton prochain",cat:"biblique",src:"Lév.19:16",note:"Deux interdits liés : la médisance (lashon hara) et la passivité face au danger d'autrui.",para:"kedochim"},
+  {id:13,mots:["הוֹכֵחַ","תּוֹכִיחַ","אֶת-עֲמִיתֶךָ","וְלֹא","תִשָּׂא","עָלָיו","חֵטְא"],trad:"Tu réprimanderas assurément ton prochain et tu ne porteras pas de faute à cause de lui",cat:"biblique",src:"Lév.19:17",note:"Infinitif absolu + forme conjuguée = insistance. La réprimande privée est obligatoire ; l'humilier en public est une faute.",para:"kedochim"},
+  {id:14,mots:["וְאָהַבְתָּ","לְרֵעֲךָ","כָּמוֹךָ","אֲנִי","יְהֹוָה"],trad:"Tu aimeras ton prochain comme toi-même — Je suis l'Éternel",cat:"biblique",src:"Lév.19:18",note:"Rabbi Akiva : grand principe de la Torah. Hillel : 'Ce qui t'est haïssable ne le fais pas à autrui.' La formule אֲנִי יְהֹוָה garantit récompense et punition.",para:"kedochim"},
+  {id:15,mots:["קַדִּישִׁין","תְּהוֹן","אֲרֵי","קַדִּישׁ","אֲנָא","יְיָ","אֱלָהֲכוֹן"],trad:"Vous serez saints car saint Je suis l'Éternel votre Dieu",cat:"arameen",src:"Onkelos 19:2",note:"Version araméenne de Lév.19:2. Notez אֲרֵי (car, araméen) = כִּי (hébreu). L'ordre des mots diffère légèrement de l'hébreu.",para:"kedochim"},
+  {id:16,mots:["זֶה","כְּלָל","גָּדוֹל","בַּתּוֹרָה"],trad:"C'est un grand principe dans la Torah",cat:"rabbinique",src:"Rachi 19:18 (Rabbi Akiva)",note:"Citation de Rabbi Akiva (traité Sifra) reprise par Rachi. כְּלָל = principe général, règle englobante. Rabbi Akiva l'applique au verset de l'amour du prochain.",para:"kedochim"},
+  // ── TRANCHE 2 ──
+  {id:17,mots:["כִּי","נֶפֶשׁ","כָּל-בָּשָׂר","דָּמוֹ","בְנַפְשׁוֹ","הוּא"],trad:"Car l'âme de toute chair, c'est son sang qui est son âme",cat:"biblique",src:"Lév.17:14",note:"Répétition du principe : le sang = l'âme animale. Fondement de l'obligation de recouvrir le sang des animaux sauvages et des oiseaux abattus.",para:"aharei"},
+  {id:18,mots:["וְשָׁפַךְ","אֶת-דָּמוֹ","וְכִסָּהוּ","בֶּעָפָר"],trad:"Il répandra son sang et le recouvrira de terre",cat:"biblique",src:"Lév.17:13",note:"Obligation de כִּסּוּי הַדָּם = recouvrir le sang des animaux sauvages et des oiseaux. Le sang représente la vie — il doit être rendu à la terre.",para:"aharei"},
+  {id:19,mots:["כְּמַעֲשֵׂה","אֶרֶץ-מִצְרַיִם","אֲשֶׁר","יְשַׁבְתֶּם-בָּהּ","לֹא","תַעֲשׂוּ"],trad:"Vous n'imiterez pas les pratiques de l'Égypte où vous avez vécu",cat:"biblique",src:"Lév.18:3",note:"Ouverture du chapitre des relations interdites. Les pratiques égyptiennes et cananéennes sont présentées comme les deux pôles de la dépravation à éviter.",para:"aharei"},
+  {id:20,mots:["אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם","אֲשֶׁר","הוֹצֵאתִי","אֶתְכֶם","מֵאֶרֶץ","מִצְרָיִם"],trad:"Je suis l'Éternel votre Dieu qui vous ai fait sortir d'Égypte",cat:"biblique",src:"Lév.19:36",note:"Formule de légitimation divine. Rachi : Dieu qui a reconnu chaque premier-né en Égypte punira ceux qui trichent sur les poids — Il connaît toutes les tromperies cachées.",para:"kedochim"},
+  {id:21,mots:["וְלֹא","תְכַלֶּה","פְּאַת","שָׂדְךָ","לִקְצֹר","וְלֶקֶט","קְצִירְךָ","לֹא","תְלַקֵּט"],trad:"Tu ne récolteras pas jusqu'au bord de ton champ et tu ne glâneras pas ta récolte",cat:"biblique",src:"Lév.19:9",note:"Double obligation envers les pauvres : laisser le coin du champ (פֵּאָה) et les épis tombés (לֶקֶט). Le propriétaire n'a pas de droit exclusif sur toute sa récolte.",para:"kedochim"},
+  {id:22,mots:["לֹא","תְקַלֵּל","חֵרֵשׁ","וְלִפְנֵי","עִוֵּר","לֹא","תִתֵּן","מִכְשֹׁל"],trad:"Tu ne maudiras pas un sourd et tu ne placeras pas d'obstacle devant un aveugle",cat:"biblique",src:"Lév.19:14",note:"Rachi étend métaphoriquement : l'aveugle peut être 'aveugle' dans une affaire — ne pas lui donner un mauvais conseil dans son propre intérêt. וְיָרֵאתָ מֵאֱלֹהֶיךָ car seul Dieu connaît les intentions.",para:"kedochim"},
+  {id:23,mots:["לֹא","תִקֹּם","וְלֹא","תִטֹּר","אֶת-בְּנֵי","עַמֶּךָ"],trad:"Tu ne te vengeras pas et tu ne garderas pas rancune envers les membres de ton peuple",cat:"biblique",src:"Lév.19:18",note:"Rachi distingue précisément נְקִימָה (vengeance active) de נְטִירָה (garder passivement le ressentiment). Les deux sont interdits mais distincts.",para:"kedochim"},
+  {id:24,mots:["אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם","אֲשֶׁר","הִבְדַּלְתִּי","אֶתְכֶם","מִן-הָעַמִּים"],trad:"Je suis l'Éternel votre Dieu qui vous ai séparés des autres peuples",cat:"biblique",src:"Lév.20:24",note:"Formule de clôture des lois de sainteté. Le peuple juif est séparé des nations comme les animaux purs sont séparés des impurs. La séparation est le fondement de la sainteté.",para:"kedochim"},
+  {id:25,mots:["וּמַלֵּיל","יְיָ","עִם","מֹשֶׁה","בָּתַר","דִּמִיתוּת","תְּרֵין","בְּנֵי","אַהֲרֹן"],trad:"Et l'Éternel parla avec Moïse après la mort des deux fils d'Aharon",cat:"arameen",src:"Onkelos 16:1",note:"Notez בָּתַר (après, araméen) = אַחֲרֵי (hébreu). L'araméen utilise une racine différente pour ce concept temporel. דִּמִיתוּת = mort (araméen) ≠ מוֹת (hébreu).",para:"aharei"},
+  {id:26,mots:["אֶלָּא","מִשֶּׁלּוֹ","הוּא","בָּא","וְלֹא","מִשֶּׁל","צִבּוּר"],trad:"Mais il vient de ses propres fonds et non des fonds communautaires",cat:"rabbinique",src:"Rachi 16:6",note:"Rachi précise que le taureau du Grand Prêtre est payé sur ses fonds personnels. Ce principe halakhique distingue les offrandes privées des offrandes communautaires.",para:"aharei"},
+  {id:27,mots:["אִם","גָּנַבְתָּ","סוֹפְךָ","לְכַחֵשׁ","סוֹפְךָ","לְשַׁקֵּר","סוֹפְךָ","לִשָּׁבַע"],trad:"Si tu as volé, tu finiras par nier, tu finiras par mentir, tu finiras par jurer faussement",cat:"rabbinique",src:"Rachi 19:11",note:"Rachi enchaîne logiquement les fautes. Cette formule pédagogique montre comment une faute en entraîne une autre. Méthode rhétorique caractéristique du style de Rachi.",para:"kedochim"},
+  {id:28,mots:["לֹא","יֵשֵׁב","בִּמְקוֹמוֹ","וְלֹא","יְדַבֵּר","בִּמְקוֹמוֹ","וְלֹא","יִסְתֹּר","אֶת","דְּבָרָיו"],trad:"Il ne s'assoira pas à sa place, ne parlera pas à sa place et ne contredira pas ses paroles",cat:"rabbinique",src:"Rachi 19:32",note:"Rachi définit concrètement מוֹרָא (la crainte/respect) envers les sages et les parents : trois actes prohibés. Le respect se manifeste par des comportements précis et observables.",para:"kedochim"},
+  {id:29,mots:["וְהָיְתָה","זֹאת","לָכֶם","לְחֻקַּת","עוֹלָם","לְכַפֵּר","עַל-בְּנֵי","יִשְׂרָאֵל"],trad:"Ceci sera pour vous une loi éternelle pour expier les fautes des enfants d'Israël",cat:"biblique",src:"Lév.16:34",note:"Verset de conclusion du rituel de Yom Kippour. La formule לְחֻקַּת עוֹלָם = loi éternelle garantit la pérennité du rite même après la destruction du Temple.",para:"aharei"},
+  {id:30,mots:["וּשְׁמַרְתֶּם","אֶת","חֻקֹּתַי","וְאֶת","מִשְׁפָּטַי","אֲשֶׁר","יַעֲשֶׂה","אֹתָם","הָאָדָם","וָחַי","בָּהֶם"],trad:"Vous garderez Mes décrets et Mes statuts que l'homme accomplira et vivra par eux",cat:"biblique",src:"Lév.18:5",note:"וָחַי בָּהֶם = principe cardinal : la Torah doit être vécue, pas mourir pour elle. Le Talmud dérive de ce verset que la vie prime sur presque tous les commandements (פִּקּוּחַ נֶפֶשׁ).",para:"aharei"},
+  // ── TRANCHE 3 ──
+  {id:31,mots:["וְלָקַח","מִלֹּא-הַמַּחְתָּה","גַּחֲלֵי-אֵשׁ","מֵעַל","הַמִּזְבֵּחַ","מִלִּפְנֵי","יְהֹוָה"],trad:"Il prendra une pelle pleine de braises de feu prises sur l'autel devant l'Éternel",cat:"biblique",src:"Lév.16:12",note:"Description précise du rite de l'encens à Yom Kippour. Rachi : les braises doivent venir du côté ouest de l'autel — côté faisant face à l'Éternel.",para:"aharei"},
+  {id:32,mots:["וְנָתַן","אֶת-הַקְּטֹרֶת","עַל-הָאֵשׁ","לִפְנֵי","יְהֹוָה","וְכִסָּה","עֲנַן","הַקְּטֹרֶת","אֶת-הַכַּפֹּרֶת"],trad:"Il placera l'encens sur le feu devant l'Éternel et le nuage d'encens couvrira le couvercle",cat:"biblique",src:"Lév.16:13",note:"L'encens produit un nuage protecteur avant que le Grand Prêtre ne voie le couvercle. Rachi : s'il ne le fait pas selon cette prescription, il est passible de mort.",para:"aharei"},
+  {id:33,mots:["כִּי","בַיּוֹם","הַזֶּה","יְכַפֵּר","עֲלֵיכֶם","לְטַהֵר","אֶתְכֶם","מִכֹּל","חַטֹּאתֵיכֶם","לִפְנֵי","יְהֹוָה","תִּטְהָרוּ"],trad:"Car en ce jour Il vous purifiera de toutes vos fautes — devant l'Éternel vous serez purifiés",cat:"biblique",src:"Lév.16:30",note:"Le commentaire loubavitch : Yom Kippour purifie en révélant le lien essentiel de chaque Juif avec Dieu, qui transcende toute faute. La purification vient d'en haut, pas seulement de la repentance.",para:"aharei"},
+  {id:34,mots:["אֶת","מִשְׁפָּטַי","תַּעֲשׂוּ","וְאֶת","חֻקֹּתַי","תִּשְׁמְרוּ","לָלֶכֶת","בָּהֶם","אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם"],trad:"Vous accomplirez Mes statuts et garderez Mes décrets pour y marcher — Je suis l'Éternel",cat:"biblique",src:"Lév.18:4",note:"Rachi : לָלֶכֶת בָּהֶם = ne dites pas 'j'ai appris la sagesse d'Israël, je vais maintenant apprendre celle des nations.' On ne quitte jamais l'étude de la Torah.",para:"aharei"},
+  {id:35,mots:["לֹא","תַעֲשׂוּ","עָוֶל","בַּמִּשְׁפָּט","בַּמִּדָּה","בַּמִּשְׁקָל","וּבַמְּשׂוּרָה"],trad:"Ne commettez pas d'iniquité dans le jugement, la mesure, le poids et le volume",cat:"biblique",src:"Lév.19:35",note:"Rachi : celui qui mesure faussement est appelé injuste, haïssable, abominable. Il provoque cinq maux : souille la terre, profane Dieu, éloigne la Présence divine, frappe Israël et cause l'exil.",para:"kedochim"},
+  {id:36,mots:["מֹאזְנֵי","צֶדֶק","אַבְנֵי-צֶדֶק","אֵיפַת","צֶדֶק","וְהִין","צֶדֶק","יִהְיֶה","לָכֶם"],trad:"Des balances justes, des poids justes, un épha juste et un hin juste seront pour vous",cat:"biblique",src:"Lév.19:36",note:"Rachi : Dieu qui a distingué en Égypte la goutte du premier-né punira ceux qui cachent de faux poids dans le sel. Il connaît toutes les tromperies secrètes.",para:"kedochim"},
+  {id:37,mots:["וְהָיִיתֶם","לִי","קְדֹשִׁים","כִּי","קָדוֹשׁ","אֲנִי","יְהֹוָה","וָאַבְדִּל","אֶתְכֶם","מִן-הָעַמִּים"],trad:"Vous serez saints pour Moi car Je suis saint l'Éternel et Je vous ai séparés des peuples",cat:"biblique",src:"Lév.20:26",note:"Rabbi Elazar ben Azarya : ne dites pas 'mon âme a de la répugnance pour la viande de porc' mais 'j'en aurais envie mais mon Père céleste l'a interdit.' La séparation doit venir de la volonté et non du dégoût.",para:"kedochim"},
+  {id:38,mots:["אִם","אַתֶּם","מֻבְדָּלִים","מֵהֶם","הֲרֵי","אַתֶּם","שֶׁלִּי"],trad:"Si vous êtes séparés d'eux vous êtes à Moi",cat:"rabbinique",src:"Rachi 20:26",note:"Rachi tire la conséquence : la séparation des nations = appartenance à Dieu. Si vous ne l'êtes pas, vous appartenez aux forces du mal. Formule dichotomique tranchée caractéristique de Rachi.",para:"kedochim"},
+  {id:39,mots:["וּמַלֵּיל","יְיָ","עִם","מֹשֶׁה","לְמֵימָר","מַלֵּיל","עִם","אַהֲרֹן","אֲחוּךְ"],trad:"Et l'Éternel parla avec Moïse en disant : parle à ton frère Aharon",cat:"arameen",src:"Onkelos 16:2",note:"אֲחוּךְ (ton frère araméen) = אָחִיךָ (hébreu). Le suffixe possessif araméen -ךְ correspond au hébreu -ךָ. L'Onkelos preserve la même structure syntaxique.",para:"aharei"},
+  {id:40,mots:["אִם","גָּנַבְתָּ","סוֹפְךָ","לְכַחֵשׁ","סוֹפְךָ","לְשַׁקֵּר","סוֹפְךָ","לִשָּׁבַע","לַשֶּׁקֶר"],trad:"Si tu as volé tu finiras par nier, mentir et jurer faussement",cat:"rabbinique",src:"Rachi 19:11",note:"Rachi enchaîne les quatre fautes du verset. Méthode pédagogique : montrer la spirale du péché. Caractéristique du style de Rachi qui illustre le principe par l'exemple concret.",para:"kedochim"},
+  {id:41,mots:["הֱוֵי","דָן","אֶת","חֲבֵרְךָ","לְכַף","זְכוּת"],trad:"Juge ton prochain du côté du mérite",cat:"rabbinique",src:"Avot 1:6 cité par Rachi 19:15",note:"Citation des Pirké Avot intégrée par Rachi. Complément de בְּצֶדֶק תִּשְׁפֹּט : juger avec intégrité implique de chercher d'abord l'interprétation favorable.",para:"kedochim"},
+  {id:42,mots:["כִּי","גֵרִים","הֱיִיתֶם","בְּאֶרֶץ","מִצְרָיִם","אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם"],trad:"Car vous étiez étrangers en Égypte — Je suis l'Éternel votre Dieu",cat:"biblique",src:"Lév.19:34",note:"Fondement de l'amour du converti : la mémoire de votre propre expérience d'étrangers. Rachi : ne rappelle pas à quelqu'un un défaut que tu partages toi-même.",para:"kedochim"},
+  {id:43,mots:["לֹא","תְקַלֵּל","חֵרֵשׁ","וְלִפְנֵי","עִוֵּר","לֹא","תִתֵּן","מִכְשֹׁל","וְיָרֵאתָ","מֵּאֱלֹהֶיךָ","אֲנִי","יְהֹוָה"],trad:"Tu ne maudiras pas un sourd et tu ne placeras pas d'obstacle devant un aveugle — crains ton Dieu",cat:"biblique",src:"Lév.19:14",note:"וְיָרֵאתָ מֵּאֱלֹהֶיךָ = car seul Dieu connaît les intentions cachées. Rachi étend l'interdit : l'aveugle peut être aveugle dans une affaire — ne lui donne pas un mauvais conseil.",para:"kedochim"},
+  {id:44,mots:["לֹא","תִקֹּם","וְלֹא","תִטֹּר","אֶת-בְּנֵי","עַמֶּךָ","וְאָהַבְתָּ","לְרֵעֲךָ","כָּמוֹךָ","אֲנִי","יְהֹוָה"],trad:"Tu ne te vengeras pas et ne garderas pas rancune — tu aimeras ton prochain comme toi-même",cat:"biblique",src:"Lév.19:18",note:"Verset complet reliant les deux interdits (vengeance, rancune) à l'impératif positif d'amour. Rabbi Akiva : ce verset est le grand principe de toute la Torah.",para:"kedochim"},
+  // ── TRANCHE 4 ──
+  {id:45,mots:["כִּתֹנֶת-בַּד","קֹדֶשׁ","יִלְבָּשׁ","וּמִכְנְסֵי-בַד","יִהְיוּ","עַל-בְּשָׂרוֹ"],trad:"Il portera une tunique de lin saint et des caleçons de lin seront sur sa chair",cat:"biblique",src:"Lév.16:4",note:"Les quatre vêtements de lin du Grand Prêtre à Yom Kippour : tunique, caleçons, ceinture, turban. Tous de lin blanc. Rachi : vêtements du prêtre ordinaire, pas d'or, car l'accusateur ne devient pas défenseur.",para:"aharei"},
+  {id:46,mots:["בִּגְדֵי-קֹדֶשׁ","הֵם","וְרָחַץ","בַּמַּיִם","אֶת-בְּשָׂרוֹ","וּלְבֵשָׁם"],trad:"Ce sont des vêtements saints — il s'immergera dans l'eau et les revêtira",cat:"biblique",src:"Lév.16:4",note:"Chaque fois que le Grand Prêtre change de vêtements à Yom Kippour il s'immerge dans un mikvé. Rachi : cinq changements en tout, donc cinq immersions et dix sanctifications des mains et pieds.",para:"aharei"},
+  {id:47,mots:["וְהִקְרִיב","אַהֲרֹן","אֶת-פַּר","הַחַטָּאת","אֲשֶׁר-לוֹ","וְכִפֶּר","בַּעֲדוֹ","וּבְעַד","בֵּיתוֹ"],trad:"Aharon apportera son taureau en offrande de faute et expiera pour lui et pour sa maison",cat:"biblique",src:"Lév.16:6",note:"Rachi : בֵּיתוֹ = sa femme. Le Grand Prêtre doit être marié pour accomplir les rites de Yom Kippour. Sa femme est appelée 'sa maison'. Le commentaire loubavitch : il rentre chez elle après le service.",para:"aharei"},
+  {id:48,mots:["וְיָצָא","אֶל-הַמִּזְבֵּחַ","אֲשֶׁר","לִפְנֵי-יְהֹוָה","וְכִפֶּר","עָלָיו"],trad:"Il sortira vers l'autel qui est devant l'Éternel et expiera pour lui",cat:"biblique",src:"Lév.16:18",note:"Rachi : cet autel est l'autel d'or intérieur. Le Grand Prêtre mélange le sang du taureau et du bouc et l'applique sur les cornes de cet autel. Il commence par la corne nord-est.",para:"aharei"},
+  {id:49,mots:["וְכִפֶּר","עַל-מִקְדַּשׁ","הַקֹּדֶשׁ","וְאֶת-אֹהֶל","מוֹעֵד","וְאֶת-הַמִּזְבֵּחַ","יְכַפֵּר"],trad:"Il expiera pour le Saint des Saints pour la Tente de la Rencontre et pour l'autel",cat:"biblique",src:"Lév.16:33",note:"Verset récapitulatif du rituel. Le Grand Prêtre expie pour les trois espaces du Tabernacle dans un ordre décroissant de sainteté : Saint des Saints → Sanctuaire → Autel extérieur.",para:"aharei"},
+  {id:50,mots:["וּבְדָא","יְהֵי","עָלֵל","אַהֲרֹן","לְקֻדְשָׁא","בְּתוֹר","בַּר","תּוֹרֵי","לְחַטָּאתָא"],trad:"C'est ainsi qu'Aharon entrera dans le sanctuaire : avec un jeune taureau pour l'offrande de faute",cat:"arameen",src:"Onkelos 16:3",note:"Onkelos traduit בְּפַר בֶּן-בָּקָר par בְּתוֹר בַּר תּוֹרֵי. Notez : בַּר (fils de, araméen) = בֶּן (hébreu). La structure génitive araméenne (בַּר X) diffère de l'hébraïque (בֶּן-X).",para:"aharei"},
+  {id:51,mots:["וִיסַּב","יָת","תְּרֵין","צְפִירִין","וִיקִים","יַתְהוֹן","קֳדָם","יְיָ"],trad:"Il prendra les deux boucs et les placera devant l'Éternel",cat:"arameen",src:"Onkelos 16:7",note:"וִיסַּב (araméen) = וְלָקַח (hébreu) = il prendra. Racine araméen נ.ס.ב = prendre. Différente de ל.ק.ח (hébreu). Les deux langues ont des verbes distincts pour le même concept.",para:"aharei"},
+  {id:52,mots:["וְלָא","יְמוּת","אֲרֵי","בַּעֲנָנָא","אֲנָא","מִתְגַּלֵּי","עַל","בֵּית","כַּפֻּרְתָּא"],trad:"Afin qu'il ne meure pas car dans un nuage Je Me révèle sur le couvercle",cat:"arameen",src:"Onkelos 16:2",note:"מִתְגַּלֵּי (araméen) = נִרְאֶה / אֵרָאֶה (hébreu) = Je Me révèle. Racine araméenne ג.ל.י = révéler, dévoiler. Même racine que גָּלוּת (exil) et גִּלּוּי (révélation).",para:"aharei"},
+  {id:53,mots:["לָא","תְגַלֵּי","עֶרְיַת","אֲחָתָךְ","בַּת-אֲבוּךְ","אוֹ","בַת-אִמָּךְ"],trad:"Tu ne découvriras pas la nudité de ta sœur fille de ton père ou de ta mère",cat:"arameen",src:"Onkelos 18:9",note:"Onkelos traduit fidèlement : בַּת-אֲבוּךְ = fille de ton père (araméen) = בַּת-אָבִיךָ (hébreu). אִמָּךְ (araméen) = אִמֶּךָ (hébreu). La loi s'applique à la demi-sœur des deux côtés.",para:"aharei"},
+  {id:54,mots:["אֲנִי","יְהֹוָה","נֶאֱמָן","לְשַׁלֵּם","שָׂכָר","וְנֶאֱמָן","לִפָּרַע"],trad:"Je suis l'Éternel — fidèle pour verser la récompense et fidèle pour punir",cat:"rabbinique",src:"Rachi 19:3",note:"Formule récurrente de Rachi qui donne un sens à la répétition אֲנִי יְהֹוָה à la fin des commandements. Dieu garantit personnellement récompense et punition pour chaque commandement cité.",para:"kedochim"},
+  {id:55,mots:["הַמַּכְנִיס","עֲטָרָה","לְזָכָר","חַיָּב","מִשּׁוּם","תּוֹעֵבָה"],trad:"Celui qui introduit une couronne pour un mâle est coupable d'abomination",cat:"rabbinique",src:"Yévamot 55b cité par Rachi 18:22",note:"Discussion talmudique citée par Rachi pour définir le degré minimal de l'acte interdit. Les rabbins débattent de la définition précise מִשְׁכְּבֵי אִשָּׁה dans Lév.18:22. Exemple de la méthode d'analyse précise du Talmud.",para:"aharei"},
+  {id:56,mots:["מוּם","שֶׁבְּךָ","אַל","תֹּאמַר","לַחֲבֵרְךָ"],trad:"Le défaut qui est en toi ne dis pas à ton prochain qu'il l'a",cat:"rabbinique",src:"Rachi 19:34",note:"Rachi commente l'interdiction d'opprimer verbalement le converti. Principe général : ne pas reprocher à autrui un défaut qu'on partage soi-même. Lié au verset כִּי גֵרִים הֱיִיתֶם.",para:"kedochim"},
+  {id:57,mots:["וְהָיְתָה-זֹּאת","לָכֶם","לְחֻקַּת","עוֹלָם","לְכַפֵּר","עַל-בְּנֵי","יִשְׂרָאֵל","מִכָּל-חַטֹּאתָם","אַחַת","בַּשָּׁנָה"],trad:"Ceci sera pour vous une loi éternelle pour expier les fautes d'Israël une fois l'an",cat:"biblique",src:"Lév.16:34",note:"Verset final du rituel de Yom Kippour. אַחַת בַּשָּׁנָה = une fois l'an. Rachi : Moïse accomplit le rite ce jour-là même, six mois plus tard. וַיַּעַשׂ כַּאֲשֶׁר צִוָּה יְהֹוָה = louange à Aharon qui n'agit pas par orgueil.",para:"aharei"},
+  {id:58,mots:["סָמַךְ","אַהֲרֹן","אֶת-שְׁתֵּי","יָדָיו","עַל-רֹאשׁ","הַשָּׂעִיר","הַחַי","וְהִתְוַדָּה","עָלָיו"],trad:"Aharon appuiera ses deux mains sur la tête du bouc vivant et confessera sur lui",cat:"biblique",src:"Lév.16:21",note:"סְמִיכָה = imposition des mains. Les deux mains (בִּשְׁתֵּי יָדָיו) contre une seule main (בְּיָדוֹ) pour les sacrifices ordinaires. La confession est condition indispensable.",para:"aharei"},
+  // ── TRANCHES 5-8 ──
+  {id:59,mots:["וְנָשָׂא","הַשָּׂעִיר","עָלָיו","אֶת-כָּל-עֲוֹנֹתָם","אֶל-אֶרֶץ","גְּזֵרָה"],trad:"Le bouc portera sur lui toutes leurs fautes vers un terrain escarpé",cat:"biblique",src:"Lév.16:22",note:"עָלָיו = sur lui, allusion à la confession du Grand Prêtre qui 'pose' les fautes sur la tête du bouc. אֶרֶץ גְּזֵרָה = terrain coupé, escarpement. Origine de l'expression 'bouc émissaire' dans toutes les langues.",para:"aharei"},
+  {id:60,mots:["וּבָא","אַהֲרֹן","אֶל-אֹהֶל","מוֹעֵד","וּפָשַׁט","אֶת-בִּגְדֵי","הַבָּד","אֲשֶׁר","לָבַשׁ","וְהִנִּיחָם","שָׁם"],trad:"Aharon entrera dans la Tente et enlèvera les vêtements de lin qu'il avait mis et les laissera là",cat:"biblique",src:"Lév.16:23",note:"Rachi : ils nécessitent une mise en réserve (גְּנִיזָה) — ils ne seront plus jamais utilisés pour un autre Yom Kippour. Quand le repentant devient une nouvelle personne, ses anciens 'habits' sont mis de côté.",para:"aharei"},
+  {id:61,mots:["כִּי","בַיּוֹם","הַזֶּה","יְכַפֵּר","עֲלֵיכֶם","לְטַהֵר","אֶתְכֶם","מִכֹּל","חַטֹּאתֵיכֶם"],trad:"Car en ce jour Il vous purifiera de toutes vos fautes",cat:"biblique",src:"Lév.16:30",note:"Distinction fondamentale : le bouc expie les fautes spécifiques ; Yom Kippour lui-même purifie l'effet des fautes sur la personne. Le commentaire loubavitch : révélation du lien intrinsèque entre chaque Juif et Dieu.",para:"aharei"},
+  {id:62,mots:["אִישׁ","אִישׁ","מִבֵּית","יִשְׂרָאֵל","אֲשֶׁר","יִשְׁחַט","שׁוֹר","אוֹ-כֶשֶׂב","אוֹ-עֵז"],trad:"Tout homme de la maison d'Israël qui abattra un bœuf un agneau ou un bouc",cat:"biblique",src:"Lév.17:3",note:"Ouverture de la loi sur les sacrifices hors du Tabernacle. La répétition אִישׁ אִישׁ (tout homme) inclut les femmes et les mineurs selon Rachi. Loi valable uniquement au désert quand le Tabernacle est le seul endroit autorisé.",para:"aharei"},
+  {id:63,mots:["לְמַעַן","אֲשֶׁר","יָבִיאוּ","בְּנֵי","יִשְׂרָאֵל","אֶת-זִבְחֵיהֶם","אֲשֶׁר","הֵם","זֹבְחִים","עַל-פְּנֵי","הַשָּׂדֶה"],trad:"Afin que les enfants d'Israël amènent leurs sacrifices qu'ils abattaient en plein champ",cat:"biblique",src:"Lév.17:5",note:"Raison de la loi : les Hébreux avaient l'habitude d'offrir des sacrifices aux démons (שְׂעִירִים) dans les champs en Égypte. Cette loi redirige toute l'activité sacrificielle vers le Tabernacle.",para:"aharei"},
+  {id:64,mots:["לֹא","תִגְנֹבוּ","וְלֹא","תְכַחֲשׁוּ","וְלֹא","תְשַׁקְּרוּ","אִישׁ","בַּעֲמִיתוֹ","וְלֹא","תִשָּׁבְעוּ","בִשְׁמִי","לַשָּׁקֶר"],trad:"Ne volez pas, ne niez pas, ne mentez pas l'un à l'autre et ne jurez pas faussement par Mon Nom",cat:"biblique",src:"Lév.19:11-12",note:"Les quatre fautes de malhonnêteté en un seul mouvement. Rachi : si tu voles tu finiras par nier, puis mentir, puis jurer faussement — la chaîne du péché. Chaque faute appelle la suivante.",para:"kedochim"},
+  {id:65,mots:["לֹא-תַעֲשֹׁק","אֶת-רֵעֲךָ","וְלֹא","תִגְזֹל","לֹא-תָלִין","פְּעֻלַּת","שָׂכִיר","אִתְּךָ","עַד-בֹּקֶר"],trad:"Tu n'opprimeras pas ton prochain et tu ne le dépouilleras pas — le salaire du journalier ne dormira pas chez toi",cat:"biblique",src:"Lév.19:13",note:"Deux interdits distincts : עֹשֶׁק = retenir ce qui est dû / גָּזֵל = prendre de force. Puis l'obligation positive de payer le journalier le soir même. Rachi : le texte parle du salaire journalier dû au coucher du soleil.",para:"kedochim"},
+  {id:66,mots:["וְשָׁפַטְתָּ","אֶת-עֲמִיתְךָ","בְּצֶדֶק","לֹא-תִשָּׂא","פְנֵי-דָל","וְלֹא","תֶהְדַּר","פְּנֵי","גָדוֹל"],trad:"Tu jugeras ton prochain avec justice — tu ne seras partial ni envers le pauvre ni envers le grand",cat:"biblique",src:"Lév.19:15",note:"Rachi : ne pas dire 'je favoriserai le pauvre car c'est un indigent et le riche doit l'aider de toute façon.' Ne pas dire 'je favoriserai le riche par respect.' La justice est absolue.",para:"kedochim"},
+  {id:67,mots:["הוֹכֵחַ","תּוֹכִיחַ","אֶת-עֲמִיתֶךָ","וְלֹא","תִשָּׂא","עָלָיו","חֵטְא"],trad:"Tu réprimanderas assurément ton prochain et tu ne porteras pas de faute à cause de lui",cat:"biblique",src:"Lév.19:17",note:"L'infinitif absolu הוֹכֵחַ + forme conjuguée = obligation forte et répétée. Rachi : même si tu le réprimandes cent fois. Ne pas l'humilier publiquement (הַלְבָּנַת פָּנִים) est une faute distincte.",para:"kedochim"},
+  {id:68,mots:["אֶת-חֻקֹּתַי","תִּשְׁמֹרוּ","בְּהֶמְתְּךָ","לֹא-תַרְבִּיעַ","כִּלְאַיִם","שָׂדְךָ","לֹא-תִזְרַע","כִּלְאָיִם"],trad:"Vous garderez Mes règles — ne croise pas ton bétail, ne sème pas ton champ en mélange d'espèces",cat:"biblique",src:"Lév.19:19",note:"Rachi : ce sont des חֻקִּים = décrets royaux dont la raison échappe. L'interdiction du mélange (כִּלְאַיִם) s'applique aux animaux, aux semences et aux tissus (שַׁעַטְנֵז). Trois catégories distinctes.",para:"kedochim"},
+  {id:69,mots:["וּבַשָּׁנָה","הָרְבִיעִת","יִהְיֶה","כָּל-פִּרְיוֹ","קֹדֶשׁ","הִלּוּלִים","לַיהֹוָה"],trad:"La quatrième année tout son fruit sera saint comme louanges à l'Éternel",cat:"biblique",src:"Lév.19:24",note:"Les fruits de la 4e année = הִלּוּלִים. Rachi : comme le מַעֲשֵׂר שֵׁנִי — portés à Jérusalem pour être consommés là-bas avec louange et réjouissance. Le commentaire loubavitch : lien avec la faute d'Adam et la réparation.",para:"kedochim"},
+  {id:70,mots:["וּבַשָּׁנָה","הַחֲמִישִׁית","תֹּאכְלוּ","אֶת-פִּרְיוֹ","לְהוֹסִיף","לָכֶם","תְּבוּאָתוֹ"],trad:"La cinquième année vous mangerez son fruit pour augmenter sa production pour vous",cat:"biblique",src:"Lév.19:25",note:"Rachi cite Rabbi Akiva : la Torah parle contre le יֵצֶר הָרָע — pour que tu ne dises pas 'j'ai souffert quatre ans pour rien.' Elle promet : observe ces lois et Dieu bénira ta production.",para:"kedochim"},
+  {id:71,mots:["מִפְּנֵי","שֵׂיבָה","תָּקוּם","וְהָדַרְתָּ","פְּנֵי","זָקֵן","וְיָרֵאתָ","מֵּאֱלֹהֶיךָ"],trad:"Devant une personne âgée tu te lèveras et tu honoreras le sage — crains ton Dieu",cat:"biblique",src:"Lév.19:32",note:"Rachi : זָקֵן = זֶה שֶׁקָּנָה חָכְמָה = celui qui a acquis la sagesse. L'obligation de se lever s'applique au sage en Torah, pas à tout vieillard. Mais le commentaire loubavitch étend le principe à tout âgé.",para:"kedochim"},
+  {id:72,mots:["וְהִתְקַדִּשְׁתֶּם","וִהְיִיתֶם","קְדֹשִׁים","כִּי","אֲנִי","יְהֹוָה","אֱלֹהֵיכֶם"],trad:"Sanctifiez-vous et soyez saints car Je suis l'Éternel votre Dieu",cat:"biblique",src:"Lév.20:7",note:"Rachi : 'sanctifiez-vous' = séparez-vous de l'idolâtrie. Ce verset résume la leçon de toute la paracha Kedochim : la sainteté est une séparation active et volontaire du mal, non un simple état passif.",para:"kedochim"},
+  {id:73,mots:["וְהִבְדַּלְתֶּם","בֵּין","הַבְּהֵמָה","הַטְּהֹרָה","לַטְּמֵאָה","וּבֵין-הָעוֹף","הַטָּמֵא","לַטָּהֹר"],trad:"Vous distinguerez entre l'animal pur et l'impur entre l'oiseau impur et le pur",cat:"biblique",src:"Lév.20:25",note:"Rachi : il ne s'agit pas de distinguer entre vache et âne — c'est évident. Mais entre l'abattage valide et l'invalide, où la différence est infime (un cheveu entre la moitié et un peu plus). Précision halakhique extrême.",para:"kedochim"},
+  {id:74,mots:["וְלָא","יְשַׁנֵּי","מֵי","נִדָּה","עֲלֵיהוֹן","לְכַפָּרָא","בִּישִׁין"],trad:"Et il ne changerait pas les eaux d'impureté pour expier leurs méfaits",cat:"arameen",src:"Onkelos 20:26",note:"L'Onkelos interprète le verset avec une liberté remarquable. מֵי נִדָּה (eaux de l'impureté) est utilisé métaphoriquement pour les fautes qui souillent. L'Onkelos joue sur le registre de la pureté rituelle.",para:"kedochim"},
+  {id:75,mots:["וַאֲמָרִית","לִבְנֵי","יִשְׂרָאֵל","אַתּוּן","תֵּירְתוּן","יָת","אַרְעֲהוֹן"],trad:"Et J'ai dit aux enfants d'Israël vous hériterez leur terre",cat:"arameen",src:"Onkelos 20:24",note:"תֵּירְתוּן (araméen) = תִּרְשׁוּ (hébreu) = vous hériterez. Racine araméenne י.ר.ת = hériter, différente de ר.שׁ.שׁ (hébreu). Exemple de racines sémantiquement proches mais phonétiquement distinctes entre les deux langues.",para:"kedochim"},
+  {id:76,mots:["לְבַד","מֵהֶם","לֹא","תִגְנֹב","שֶׁבַּעֲשֶׂרֶת","הַדִּבְּרוֹת","אַזְהָרָה","לְגוֹנֵב","נְפָשׁוֹת"],trad:"Abstraction faite du 'tu ne voleras pas' des Dix Paroles qui est une mise en garde contre l'enlèvement de personnes",cat:"rabbinique",src:"Rachi 19:11",note:"Rachi distingue les deux commandements : Exode 20 = enlèvement de personnes (peine de mort) ; Lév.19 = vol de biens (amende). Le contexte détermine le sens. Méthode herméneutique : דָּבָר הַלָּמֵד מֵעִנְיָנוֹ.",para:"kedochim"},
+  {id:77,mots:["לֹא","אָמַרְתִּי","אֶלָּא","בְּשֶׁיֵּשׁ","לְבִנְךָ","אִישׁוּת","בָּהּ"],trad:"Je ne l'ai dit que lorsque ton fils a avec elle un lien de mariage valable",cat:"rabbinique",src:"Rachi 19:15 (Lév.20:20)",note:"Rachi précise la portée d'un interdit : l'interdiction de cohabiter avec la belle-fille ne s'applique que si le mariage est légalement valide. Les cas de viol, servante ou non-Juive sont exclus.",para:"kedochim"},
+  {id:78,mots:["הָיָה","רַבִּי","אֶלְעָזָר","בֶּן","עֲזַרְיָה","מוֹשְׁלוֹ","מָשָׁל"],trad:"Rabbi Elazar ben Azarya formulait cette parabole",cat:"rabbinique",src:"Rachi 16:2",note:"Introduction d'une parabole rabbinique dans Rachi. Un malade visite un médecin : le second médecin qui cite le danger de mort est plus efficace que le premier. Rachi illustre ainsi pourquoi le verset mentionne la mort des fils d'Aharon.",para:"aharei"},
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  ÉTAT
+// ═══════════════════════════════════════════════════════════════
+let fcVus = new Set();
+let rPts=0, rRep=0;
+let clPts=0, clTot=0;
+let rcPts=0, rcIdx=0;
+let rcMots=[];
+let rcPhrase=null;
+let globalPts=0, globalMots=0;
+let filtrePara='all';
+let filtreFC='all';
+let dragId=null;
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('actif'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('actif');
+}
+
+function filtrerParacha(para, tab) {
+  filtrePara = para;
+  document.querySelectorAll('.paracha-tab').forEach(t=>t.classList.remove('actif'));
+  tab.classList.add('actif');
+  initFC(); initRacines(); initCL(); initRC();
+}
+
+function getFC() {
+  return FLASHCARDS.filter(f=> (filtrePara==='all'||f.para===filtrePara) && (filtreFC==='all'||f.cat===filtreFC));
+}
+function getCL() { return CL_DATA.filter(d=>filtrePara==='all'||d.para===filtrePara); }
+function getRC() { return RC_DATA.filter(d=>filtrePara==='all'||d.para===filtrePara); }
+
+// ═══════════════════════════════════════════════════════════════
+//  SCORE GLOBAL
+// ═══════════════════════════════════════════════════════════════
+function majGlobal(pts=0, mots=0) {
+  globalPts += pts; globalMots += mots;
+  document.getElementById('gs-pts').textContent = globalPts;
+  document.getElementById('gs-mots').textContent = globalMots;
+  const tot = FLASHCARDS.length + RC_DATA.length + CL_DATA.length;
+  const pct = Math.round((globalMots/tot)*100);
+  document.getElementById('gs-pct').textContent = pct+'%';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  EXERCICE 1 : FLASHCARDS
+// ═══════════════════════════════════════════════════════════════
+function initFC() {
+  const data = getFC();
+  const grid = document.getElementById('fc-grid');
+  grid.innerHTML = '';
+  fcVus.clear();
+  document.getElementById('fc-total').textContent = data.length;
+  document.getElementById('fc-vu').textContent = 0;
+
+  data.forEach((item,i) => {
+    const cat = {biblique:'bb',arameen:'ba',rabbinique:'br',moderne:'bm'}[item.cat];
+    const label = {biblique:'Biblique',arameen:'Araméen',rabbinique:'Rabbinique',moderne:'Moderne'}[item.cat];
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.innerHTML = `
+      <div class="fc-inner">
+        <div class="fc-face fc-recto">
+          <span class="badge ${cat}">${label}</span>
+          <div class="fc-mot">${item.mot}</div>
+          <div class="fc-translit">${item.translit}</div>
+          <div class="fc-source">${item.src} · Racine : ${item.racine}</div>
+          <div class="fc-hint">↻ Cliquer pour révéler</div>
+        </div>
+        <div class="fc-face fc-verso">
+          <span class="badge ${cat}">${label}</span>
+          <div class="fc-trad">${item.trad}</div>
+          <div class="fc-racine">שׁ׳ ${item.racine}</div>
+          <div class="fc-note">${item.note}</div>
+        </div>
+      </div>`;
+    card.addEventListener('click', ()=>{
+      card.classList.toggle('retournee');
+      if (card.classList.contains('retournee') && !fcVus.has(i)) {
+        fcVus.add(i);
+        document.getElementById('fc-vu').textContent = fcVus.size;
+        majGlobal(1, 1);
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+function filtreFC2(cat, btn) {
+  filtreFC = cat;
+  document.querySelectorAll('.fc-filter').forEach(b=>b.classList.remove('actif'));
+  btn.classList.add('actif');
+  initFC();
+}
+// patch onclick
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.fc-filter').forEach(btn=>{
+    btn.onclick = function(){
+      const map = {'Tous':'all','🔴 Biblique':'biblique','🟢 Araméen':'arameen','🟣 Rabbinique':'rabbinique'};
+      filtreFC = map[this.textContent.trim()] || 'all';
+      document.querySelectorAll('.fc-filter').forEach(b=>b.classList.remove('actif'));
+      this.classList.add('actif');
+      initFC();
+    };
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  EXERCICE 2 : RACINES
+// ═══════════════════════════════════════════════════════════════
+function initRacines() {
+  // Only cards that have 4 options style (racines) — use FLASHCARDS that have real root options
+  const racinesData = [
+    {mot:"כַּפֹּרֶת",translit:"Kapporet",trad:"Couvercle de l'Arche",cat:"biblique",src:"Lév.16:2",
+     correcte:"כ.פ.ר",opts:["כ.פ.ר","פ.ר.שׂ","כ.ס.ה","ע.ל.ה"],
+     expl:"Racine כ.פ.ר = couvrir, expier. Famille : כִּפּוּר (Kippour), וְכִפֶּר (il expiera), כַּפָּרָה (expiation). Le couvercle physique symbolise le pardon divin."},
+    {mot:"שְׁעִיר",translit:"Sa'ir",trad:"Bouc",cat:"biblique",src:"Lév.16:8",
+     correcte:"שׂ.ע.ר",opts:["ש.ל.ח","שׂ.ע.ר","ע.ז.ז","ד.מ.ה"],
+     expl:"Racine שׂ.ע.ר = poil, être velu, bouc poilu. Le שְׂעִיר לַעֲזָאזֵל est le bouc émissaire envoyé au désert. Rachi : עֲזָאזֵל = escarpement rocheux."},
+    {mot:"גּוֹרָל",translit:"Goral",trad:"Sort",cat:"biblique",src:"Lév.16:8",
+     correcte:"ג.ר.ל",opts:["ג.ר.ל","ב.ח.ר","פ.ל.ל","נ.פ.ל"],
+     expl:"Racine ג.ר.ל = caillou de tirage au sort. Le commentaire loubavitch explique que le sort exprime la soumission de l'intellect à la Providence — au-delà de toute logique humaine."},
+    {mot:"וְעִנִּיתֶם",translit:"Ve-'initem",trad:"Vous vous mortifierez",cat:"biblique",src:"Lév.16:31",
+     correcte:"ע.נ.ה",opts:["ע.נ.ה","צ.ו.מ","כ.פ.ר","ש.ב.ת"],
+     expl:"Racine ע.נ.ה II = s'affliger, se mortifier. Désigne les 5 restrictions de Yom Kippour. Différent de ע.נ.ה I = répondre. Le contexte distingue les deux racines homonymes."},
+    {mot:"וּמַלֵּיל",translit:"U-maleil",trad:"Et il parla (araméen)",cat:"arameen",src:"Onkelos 16:1",
+     correcte:"מ.ל.ל",opts:["מ.ל.ל","א.מ.ר","ד.ב.ר","פ.ת.ח"],
+     expl:"Racine araméenne מ.ל.ל = parler. Équivalent de ד.ב.ר (hébreu). L'Onkelos traduit systématiquement וַיְדַבֵּר par וּמַלֵּיל, révélant la distinction lexicale entre les deux langues."},
+    {mot:"טְבִילָה",translit:"Tevila",trad:"Immersion rituelle",cat:"rabbinique",src:"Rachi 16:4",
+     correcte:"ט.ב.ל",opts:["ט.ב.ל","ר.ח.ץ","ק.ד.שׁ","ט.ה.ר"],
+     expl:"Racine ט.ב.ל = tremper, immerger. Rachi : le Grand Prêtre s'immerge 5 fois à Yom Kippour, à chaque changement de vêtements. La טְבִילָה distingue chaque service de la journée."},
+    {mot:"קְדֹשִׁים",translit:"Kedochim",trad:"Saints",cat:"biblique",src:"Lév.19:2",
+     correcte:"ק.ד.שׁ",opts:["ק.ד.שׁ","ב.ד.ל","פ.ר.שׁ","ט.ה.ר"],
+     expl:"Racine ק.ד.שׁ = être saint, séparé. Famille : קָדוֹשׁ, מִקְדָּשׁ, קִדּוּשׁ, קַדִּישׁ, הַקְדָּשָׁה. Rachi : être 'séparé' des relations interdites et du péché."},
+    {mot:"לֶקֶט",translit:"Leket",trad:"Glanure",cat:"biblique",src:"Lév.19:9",
+     correcte:"ל.ק.ט",opts:["ל.ק.ט","א.ס.פ","ק.צ.ר","ז.ר.ע"],
+     expl:"Racine ל.ק.ט = ramasser, glaner. Les 1-2 épis tombés pendant la moisson appartiennent aux pauvres. 3 épis ou plus peuvent être repris. Lié à פֵּאָה et שִׁכְחָה (oubli dans le champ)."},
+    {mot:"וְאָהַבְתָּ",translit:"Ve-ahavta",trad:"Et tu aimeras",cat:"biblique",src:"Lév.19:18",
+     correcte:"א.ה.ב",opts:["א.ה.ב","ר.ח.מ","ח.ב.ב","ח.פ.ץ"],
+     expl:"Racine א.ה.ב = aimer. Apparaît dans Lév.19:18 (prochain), 19:34 (converti), Deut.6:5 (Dieu). Rabbi Akiva : grand principe de la Torah. La même racine structure tout le commandement d'amour."},
+    {mot:"הוֹכֵחַ",translit:"Hokhe'ah",trad:"Tu réprimanderas",cat:"biblique",src:"Lév.19:17",
+     correcte:"י.כ.ח",opts:["י.כ.ח","מ.שׁ.ל","א.מ.ר","ד.ב.ר"],
+     expl:"Racine י.כ.ח hifil = réprimander, argumenter, convaincre. L'infinitif absolu הוֹכֵחַ תּוֹכִיחַ (même racine redoublée) insiste sur le caractère obligatoire et répété de la réprimande."},
+    {mot:"דַּחֲלִין",translit:"Da'hhalin",trad:"Ils craindront (araméen)",cat:"arameen",src:"Onkelos 19:3",
+     correcte:"ד.ח.ל",opts:["ד.ח.ל","י.ר.א","פ.ח.ד","ר.ה.ט"],
+     expl:"Racine araméenne ד.ח.ל = craindre. Équivalent de י.ר.א (hébreu). Intéressant : deux langues sémitiques, même concept, racines différentes. Le mot araméen a donné l'arabe دَخَل (entrer craintivement)."},
+    {mot:"פֵּאָה",translit:"Pea",trad:"Coin du champ",cat:"biblique",src:"Lév.19:9",
+     correcte:"פ.א.ה",opts:["פ.א.ה","ק.צ.ה","ס.פ.ה","כ.נ.פ"],
+     expl:"Racine פ.א.ה = coin, bord, extrémité. Donne son nom à un traité entier de la Michna. L'obligation s'étend aussi aux vignes (פֶּרֶט, עוֹלֵלוֹת) et aux arbres fruitiers."},
+    {mot:"אֱלִילִים",translit:"Elilim",trad:"Idoles / néants",cat:"biblique",src:"Lév.19:4",
+     correcte:"א.ל.ל",opts:["א.ל.ל","פ.ס.ל","ע.צ.ב","צ.ל.מ"],
+     expl:"Racine א.ל.ל = être nul, sans valeur. Rachi : אֱלִילִים vient de אַל = rien. Terme délibérément dégradant, contrairement à פֶּסֶל (sculpture) ou אֱלֹהִים (divinité). Le choix du mot exprime le mépris théologique."},
+    {mot:"מֵיכַל",translit:"Mékhal",trad:"Manger (araméen infinitif)",cat:"arameen",src:"Onkelos 19:25",
+     correcte:"א.כ.ל",opts:["א.כ.ל","ל.ח.מ","ס.ב.ע","ב.ל.ע"],
+     expl:"Racine araméenne א.כ.ל = manger. Infinitif araméen לְמֵיכַל vs infinitif hébreu לֶאֱכֹל. La racine est identique mais la construction est différente, illustrant la parenté et la distinction des deux langues."},
+    {mot:"וִידּוּי",translit:"Vidouï",trad:"Confession des fautes",cat:"rabbinique",src:"Rachi 16:6",
+     correcte:"י.ד.ה",opts:["י.ד.ה","פ.ג.ע","ז.כ.ה","כ.פ.ר"],
+     expl:"Racine י.ד.ה hifil = confesser, avouer (hithpael = se confesser). Rachi : l'aveu verbal est indispensable — sans וִידּוּי, le sacrifice expiatoire est incomplet. Le Grand Prêtre confesse 3 fois à Yom Kippour."},
+    {mot:"שַׁעַטְנֵז",translit:"Cha'atnez",trad:"Mélange interdit laine-lin",cat:"biblique",src:"Lév.19:19",
+     correcte:"שׁ.ע.ט",opts:["שׁ.ע.ט","כ.ל.א","ב.ל.ל","ע.ר.ב"],
+     expl:"Rachi : acronyme שׁוּעַ טָווּי וְנוּז = cardé, filé, tissé. Terme hapax (unique dans la Bible). Catégorie des חֻקִּים : décrets dont la raison dépasse l'entendement humain selon Rachi."},
+  ];
+
+  const cont = document.getElementById('racines-conteneur');
+  cont.innerHTML = '';
+  rPts = 0; rRep = 0;
+  document.getElementById('r-pts').textContent = 0;
+  document.getElementById('r-tot').textContent = `0/${racinesData.length}`;
+
+  const data = filtrePara === 'all' ? racinesData : racinesData.filter(r => {
+    const fc = FLASHCARDS.find(f => f.mot === r.mot);
+    return fc && fc.para === filtrePara;
+  });
+
+  data.forEach((item, idx) => {
+    const cat = {biblique:'bb',arameen:'ba',rabbinique:'br'}[item.cat];
+    const label = {biblique:'Biblique',arameen:'Araméen',rabbinique:'Rabbinique'}[item.cat];
+    const optsM = [...item.opts].sort(()=>Math.random()-.5);
+    const div = document.createElement('div');
+    div.className = 'racine-carte';
+    div.innerHTML = `
+      <div class="rc-head">
+        <div>
+          <div class="rc-mot">${item.mot}</div>
+          <div class="rc-meta">${item.translit} · ${item.trad} · ${item.src}</div>
+        </div>
+        <span class="badge ${cat}">${label}</span>
+      </div>
+      <div style="font-size:.8rem;color:rgba(245,237,216,.45);margin-bottom:8px;">Quelle est la racine (שׁוֹרֶשׁ) de ce mot ?</div>
+      <div class="rc-options" id="opts-${idx}">
+        ${optsM.map(o=>`<button class="opt" onclick="choisirR(${idx},'${o}','${item.correcte}',this)" dir="rtl">${o}</button>`).join('')}
+      </div>
+      <div style="text-align:right;margin-top:8px;">
+        <button class="btn btn-s" onclick="document.getElementById('expl-r${idx}').classList.add('vis')">Voir l'explication</button>
+      </div>
+      <div class="expl" id="expl-r${idx}">${item.expl}</div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+function choisirR(idx, choix, correcte, btn) {
+  const zone = document.getElementById(`opts-${idx}`);
+  if (zone.querySelector('.ok,.ko')) return;
+  rRep++;
+  if (choix === correcte) { btn.classList.add('ok'); rPts++; majGlobal(2,0); }
+  else {
+    btn.classList.add('ko');
+    zone.querySelectorAll('.opt').forEach(b=>{ if(b.textContent.trim()===correcte) b.classList.add('rev'); });
+  }
+  document.getElementById(`expl-r${idx}`).classList.add('vis');
+  document.getElementById('r-pts').textContent = rPts;
+  document.getElementById('r-tot').textContent = `${rRep}/${document.querySelectorAll('.racine-carte').length}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  EXERCICE 3 : CLASSEMENT
+// ═══════════════════════════════════════════════════════════════
+function initCL() {
+  const data = getCL();
+  const src = document.getElementById('cl-source');
+  src.innerHTML = '';
+  ['biblique','arameen','rabbinique'].forEach(t=>{ document.getElementById(`zdep-${t}`).innerHTML=''; });
+  clPts = 0; clTot = 0;
+  document.getElementById('cl-pts').textContent = 0;
+  document.getElementById('cl-tot').textContent = `0/${data.length}`;
+
+  const melange = [...data].sort(()=>Math.random()-.5);
+  melange.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = 'phrase-drag';
+    div.draggable = true;
+    div.dataset.id = item.id;
+    div.dataset.type = item.type;
+    div.title = item.trad;
+    div.textContent = item.texte;
+    div.addEventListener('dragstart', e=>{ dragId=item.id; e.target.classList.add('dragging'); e.dataTransfer.setData('text/plain',item.id); });
+    div.addEventListener('dragend', e=>e.target.classList.remove('dragging'));
+    div.addEventListener('click', ()=>src.appendChild(div));
+    src.appendChild(div);
+  });
+  document.getElementById('res-cl').className='res';
+}
+
+function onDO(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+function onDL(e) { e.currentTarget.classList.remove('over'); }
+function onDP(e, typeZone) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  const id = e.dataTransfer.getData('text/plain');
+  const orig = document.querySelector(`[data-id="${id}"].phrase-drag`);
+  if (!orig) return;
+  const item = CL_DATA.find(d=>d.id===id);
+  const depot = document.getElementById(`zdep-${typeZone}`);
+  const d = document.createElement('div');
+  d.className = 'phrase-dropped';
+  d.dataset.id = id;
+  d.dataset.typeOrig = item.type;
+  d.dataset.typeZone = typeZone;
+  d.innerHTML = `<span dir="rtl">${item.texte}</span><br><small style="font-size:.7rem;font-style:italic;opacity:.55;direction:ltr;">${item.trad}</small>`;
+  orig.remove();
+  depot.appendChild(d);
+}
+
+function verifierCL() {
+  let ok=0, tot=0;
+  document.querySelectorAll('.phrase-dropped').forEach(el=>{
+    tot++;
+    if (el.dataset.typeOrig === el.dataset.typeZone) { el.classList.add('dropped-ok'); ok++; }
+    else { el.classList.remove('dropped-ok'); el.classList.add('dropped-ko'); }
+  });
+  const r = document.getElementById('res-cl');
+  r.className = `res vis ${ok===tot?'ok':ok>tot/2?'info':'ko'}`;
+  r.textContent = `${ok}/${tot} correctement classées. ${ok===tot?'🎉 Parfait !':'Les phrases en rouge sont mal classées.'}`;
+  document.getElementById('cl-pts').textContent = ok*2;
+  document.getElementById('cl-tot').textContent = `${tot}/${getCL().length}`;
+  majGlobal(ok*2, ok);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  EXERCICE 4 : RECONSTITUER
+// ═══════════════════════════════════════════════════════════════
+function initRC() {
+  rcIdx = 0; rcPts = 0;
+  document.getElementById('rc-pts').textContent = 0;
+  afficherRC();
+}
+
+function afficherRC() {
+  const data = getRC();
+  if (rcIdx >= data.length) {
+    document.getElementById('rc-contenu').innerHTML = `
+      <div style="text-align:center;padding:48px 24px;">
+        <div style="font-family:'Frank Ruhl Libre',serif;font-size:3rem;color:var(--or);margin-bottom:12px;">🎊</div>
+        <div style="font-size:1.3rem;color:var(--or-clair);margin-bottom:6px;">Bravo ! Toutes les phrases reconstituées</div>
+        <div style="font-size:.9rem;font-style:italic;color:var(--parchemin-sombre);">Score : ${rcPts}/${data.length*3} points</div>
+        <button class="btn btn-v" style="margin-top:20px;" onclick="initRC()">Recommencer</button>
+      </div>`;
+    document.getElementById('btn-rc-next').style.display='none';
+    return;
+  }
+  rcPhrase = data[rcIdx];
+  rcMots = [];
+  document.getElementById('rc-ex').textContent = `${rcIdx+1}/${data.length}`;
+  document.getElementById('btn-rc-next').style.display='none';
+
+  const mM = [...rcPhrase.mots].sort(()=>Math.random()-.5);
+  const cat = {biblique:'bb',arameen:'ba',rabbinique:'br'}[rcPhrase.cat];
+  const label = {biblique:'Hébreu Biblique',arameen:'Araméen Onkelos',rabbinique:'Hébreu Rabbinique'}[rcPhrase.cat];
+
+  document.getElementById('rc-contenu').innerHTML = `
+    <div class="reconst-bloc" id="rcbloc">
+      <div class="rb-head">
+        <div class="rb-num">${String(rcIdx+1).padStart(2,'0')}</div>
+        <span class="badge ${cat}">${label}</span>
+      </div>
+      <div style="font-size:.75rem;color:rgba(245,237,216,.45);margin-bottom:4px;direction:ltr;">Source : ${rcPhrase.src}</div>
+      <div class="trad-box"><span>Traduction (indice)</span>${rcPhrase.trad}</div>
+      <div style="font-size:.78rem;color:rgba(245,237,216,.45);margin-bottom:6px;">Clique sur les mots dans le bon ordre :</div>
+      <div class="etiq-zone" id="etiq-zone">
+        ${mM.map((m,i)=>`<span class="etiq" id="et-${i}" data-mot="${m}" onclick="placerMot(this)">${m}</span>`).join('')}
+      </div>
+      <div style="font-size:.78rem;color:rgba(245,237,216,.45);margin-bottom:6px;">Ta réponse :</div>
+      <div class="rep-zone" id="rep-zone"></div>
+      <div class="rb-actions">
+        <button class="btn btn-v" onclick="verifierRC()">Vérifier</button>
+        <button class="btn btn-r" onclick="resetRC()">Réinitialiser</button>
+        <button class="btn btn-s" onclick="voirSolRC()">Voir la solution</button>
+      </div>
+      <div class="res" id="res-rc"></div>
+    </div>`;
+}
+
+function placerMot(el) {
+  if (el.classList.contains('used')) return;
+  el.classList.add('used');
+  rcMots.push(el.dataset.mot);
+  const rz = document.getElementById('rep-zone');
+  const sp = document.createElement('span');
+  sp.className = 'etiq-placed';
+  sp.textContent = el.dataset.mot;
+  sp.dataset.etiqId = el.id;
+  sp.onclick = function(){ enleverMot(this, el); };
+  rz.appendChild(sp);
+}
+
+function enleverMot(sp, orig) {
+  const m = sp.textContent;
+  const i = rcMots.lastIndexOf(m);
+  if (i!==-1) rcMots.splice(i,1);
+  sp.remove();
+  orig.classList.remove('used');
+}
+
+function verifierRC() {
+  const ok = rcMots.join(' ') === rcPhrase.mots.join(' ');
+  const r = document.getElementById('res-rc');
+  r.className = `res vis ${ok?'ok':'ko'}`;
+  if (ok) {
+    rcPts += 3;
+    r.innerHTML = `✓ Correct ! +3 points<br><small style="font-style:italic;font-size:.8rem;">${rcPhrase.note}</small>`;
+    document.getElementById('rc-pts').textContent = rcPts;
+    document.getElementById('btn-rc-next').style.display='inline-block';
+    majGlobal(3,1);
+  } else {
+    const n = rcMots.filter((m,i)=>m===rcPhrase.mots[i]).length;
+    r.textContent = `✗ ${n}/${rcPhrase.mots.length} mots bien placés. Réessaie ou clique "Voir la solution".`;
+  }
+}
+
+function resetRC() {
+  rcMots = [];
+  document.getElementById('rep-zone').innerHTML = '';
+  document.querySelectorAll('#etiq-zone .etiq').forEach(e=>e.classList.remove('used'));
+  document.getElementById('res-rc').className = 'res';
+  document.getElementById('btn-rc-next').style.display = 'none';
+}
+
+function voirSolRC() {
+  const r = document.getElementById('res-rc');
+  r.className = 'res vis info';
+  r.innerHTML = `<strong>Solution :</strong> <span dir="rtl" style="font-family:'Frank Ruhl Libre',serif;font-size:1.05rem;">${rcPhrase.mots.join(' ')}</span><br><small style="font-style:italic;font-size:.8rem;">${rcPhrase.note}</small>`;
+  document.getElementById('btn-rc-next').style.display = 'inline-block';
+}
+
+function rcSuivant() { rcIdx++; afficherRC(); }
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT GLOBAL
+// ═══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', ()=>{
+  initFC();
+  initRacines();
+  initCL();
+  initRC();
+});
+</script>
+</body>
+</html>
